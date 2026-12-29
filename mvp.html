@@ -34,6 +34,11 @@
     .meta { color: #475569; font-size: 13px; line-height: 1.7; }
     .actions { display: flex; gap: 6px; flex-wrap: wrap; }
     .actions button { padding: 7px 10px; font-size: 13px; }
+    .assistant { grid-column: 1 / -1; }
+    .privacy-warning { padding: 12px; border-radius: 10px; background: #fff7ed; color: #7c2d12; line-height: 1.8; }
+    #assistant-status[data-kind="error"] { color: #7f1d1d; background: #fee2e2; padding: 10px; border-radius: 8px; }
+    #assistant-status[data-kind="success"] { color: #065f46; background: #d1fae5; padding: 10px; border-radius: 8px; }
+    .assistant-answer { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; line-height: 1.9; }
     .empty { color: #64748b; padding: 12px 0; }
     a { color: #005ce6; }
     @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } header { align-items: start; } }
@@ -88,6 +93,18 @@
         </form>
         <h2 style="margin-top:24px">نوبت‌های ثبت‌شده</h2>
         <ul id="appointments-list" aria-live="polite"></ul>
+      </section>
+      <section class="assistant" aria-labelledby="assistant-title">
+        <h2 id="assistant-title">دستیار هوش مصنوعی NVIDIA</h2>
+        <p class="meta">برای راهنمایی استفاده از نرم‌افزار و کارهای عمومی کلینیک. این دستیار پرونده‌ها را نمی‌خواند و برای تشخیص، درمان یا دارو نیست.</p>
+        <p class="privacy-warning">نام، شماره تماس، کد ملی، علائم، نسخه یا هر اطلاعات قابل‌شناسایی بیمار را وارد نکنید. پیام برای پاسخ‌گویی به سرویس NVIDIA ارسال می‌شود.</p>
+        <form id="assistant-form">
+          <label for="assistant-message">سؤال عمومی</label>
+          <textarea id="assistant-message" name="message" maxlength="1500" required placeholder="مثلاً: چطور نوبت جدید را در سامانه ثبت کنم؟"></textarea>
+          <button id="assistant-submit" type="submit">پرسیدن از دستیار</button>
+        </form>
+        <div id="assistant-status" role="status" aria-live="polite"></div>
+        <pre id="assistant-answer" class="assistant-answer" hidden></pre>
       </section>
     </div>
     <p class="meta"><a href="./">بازگشت به طرح نمایشی</a></p>

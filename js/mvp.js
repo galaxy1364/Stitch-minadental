@@ -238,6 +238,33 @@ document.querySelector("#logout").addEventListener("click", async event => {
   }
 });
 
+document.querySelector("#assistant-form").addEventListener("submit", async event => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const button = document.querySelector("#assistant-submit");
+  const status = document.querySelector("#assistant-status");
+  const answer = document.querySelector("#assistant-answer");
+  const message = new FormData(form).get("message");
+  button.disabled = true;
+  status.dataset.kind = "info";
+  status.textContent = "در حال دریافت پاسخ…";
+  answer.hidden = true;
+  answer.textContent = "";
+  try {
+    const result = await api.askNvidiaAssistant(message);
+    answer.textContent = result.reply;
+    answer.hidden = false;
+    status.dataset.kind = "success";
+    status.textContent = `پاسخ از ${result.model}`;
+    form.reset();
+  } catch (error) {
+    status.dataset.kind = "error";
+    status.textContent = error.message;
+  } finally {
+    button.disabled = false;
+  }
+});
+
 start().catch(error => {
   showMessage(error.message, "error");
   if (error.status === 401) window.location.replace("./login.html");

@@ -254,6 +254,39 @@ test("appointment status changes use an authenticated clinic-scoped patch", asyn
   assert.deepEqual(JSON.parse(request.options.body), { status: "confirmed" });
 });
 
+test("NVIDIA assistant sends only the user's message through the authenticated function", async () => {
+  const storage = new MemoryStorage();
+  storage.setItem("minadental.session.v1", JSON.stringify({
+    access_token: "access",
+    refresh_token: "refresh",
+    expires_at: Math.floor(Date.now() / 1000) + 3600,
+    user: { id: "staff-id" },
+  }));
+  let request;
+  const { api } = makeApi(async (url, options) => {
+    request = { url, options };
+    return response({ reply: "راهنمای عمومی", model: "test-model" });
+  }, storage);
+
+  const result = await api.askNvidiaAssistant("چطور نوبت جدید ثبت کنم؟");
+
+  assert.equal(result.reply, "راهنمای عمومی");
+  assert.match(request.url, /functions\/v1\/nvidia-assistant$/);
+  assert.equal(request.options.headers.Authorization, "Bearer access");
+  assert.deepEqual(JSON.parse(request.options.body), { message: "چطور نوبت جدید ثبت کنم؟" });
+});
+
+test("NVIDIA assistant rejects oversized prompts before sending a request", async () => {
+  let calls = 0;
+  const { api } = makeApi(async () => {
+    calls += 1;
+    return response({});
+  });
+
+  await assert.rejects(api.askNvidiaAssistant("x".repeat(1501)), error => error.status === 400);
+  assert.equal(calls, 0);
+});
+
 test("server errors are returned to the caller instead of hidden", async () => {
   const { api } = makeApi(async () => response({ message: "not authorized" }, 403));
 

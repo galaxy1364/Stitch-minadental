@@ -1,0 +1,2 @@
+[functions.nvidia-assistant]
+verify_jwt = true

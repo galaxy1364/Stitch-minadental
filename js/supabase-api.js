@@ -292,6 +292,17 @@ export class MinaDentalApi {
     return this.updateAppointmentStatus(clinicId, appointmentId, "cancelled");
   }
 
+  async askNvidiaAssistant(message) {
+    const text = String(message || "").trim();
+    if (!text || text.length > 1500) {
+      throw new SupabaseApiError("متن باید بین ۱ تا ۱۵۰۰ نویسه باشد.", 400);
+    }
+    return this.authorizedRequest("functions/v1/nvidia-assistant", {
+      method: "POST",
+      body: { message: text },
+    });
+  }
+
   async updateAppointmentStatus(clinicId, appointmentId, status) {
     if (!["confirmed", "cancelled", "completed"].includes(status)) {
       throw new SupabaseApiError("وضعیت نوبت معتبر نیست.", 400);
