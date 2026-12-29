@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#005CE6">
+  <link rel="icon" type="image/png" href="./images/image_2.png">
+  <title>کلینیک و نوبت‌ها | مینادنتال</title>
+  <style>
+    :root { color-scheme: light; font-family: Tahoma, Arial, sans-serif; color: #0f172a; background: #f5f7fa; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px max(20px, calc((100vw - 1180px)/2)); background: white; border-bottom: 1px solid #e4eaf1; }
+    header h1 { margin: 0; font-size: 20px; }
+    header p { margin: 5px 0 0; color: #475569; }
+    button, input, select, textarea { font: inherit; }
+    button { border: 0; border-radius: 10px; padding: 10px 15px; background: #005ce6; color: white; cursor: pointer; }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    button.secondary { background: #eaf1ff; color: #005ce6; }
+    main { width: min(1180px, calc(100% - 32px)); margin: 24px auto; }
+    #message { margin-bottom: 18px; padding: 12px 16px; border-radius: 12px; background: #eff6ff; color: #1e3a8a; line-height: 1.7; }
+    #message[data-kind="error"] { color: #7f1d1d; background: #fee2e2; }
+    #message[data-kind="success"] { color: #065f46; background: #d1fae5; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    section { min-width: 0; background: white; border: 1px solid #e4eaf1; border-radius: 18px; padding: 20px; }
+    h2 { margin: 0 0 16px; font-size: 18px; }
+    label { display: block; margin: 12px 0 6px; font-weight: 600; font-size: 14px; }
+    input, select, textarea { width: 100%; border: 1px solid #cbd5e1; border-radius: 9px; padding: 10px; background: white; }
+    textarea { min-height: 72px; resize: vertical; }
+    form button { margin-top: 16px; }
+    ul { list-style: none; padding: 0; margin: 0; }
+    li { padding: 12px 0; border-top: 1px solid #e4eaf1; display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+    li:first-child { border-top: 0; }
+    .meta { color: #475569; font-size: 13px; line-height: 1.7; }
+    .empty { color: #64748b; padding: 12px 0; }
+    a { color: #005ce6; }
+    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } header { align-items: start; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>مینادنتال · نسخهٔ واقعی MVP</h1>
+      <p id="account">در حال بررسی نشست…</p>
+    </div>
+    <button id="logout" class="secondary" type="button">خروج امن</button>
+  </header>
+  <main>
+    <div id="message" role="status" aria-live="polite">در حال دریافت اطلاعات…</div>
+    <div class="grid">
+      <section aria-labelledby="patients-title">
+        <h2 id="patients-title">بیماران</h2>
+        <form id="patient-form">
+          <label for="first-name">نام</label>
+          <input id="first-name" name="firstName" required maxlength="100">
+          <label for="last-name">نام خانوادگی</label>
+          <input id="last-name" name="lastName" required maxlength="100">
+          <label for="phone">شمارهٔ تماس</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" required maxlength="40">
+          <label for="birth-date">تاریخ تولد</label>
+          <input id="birth-date" name="birthDate" type="date">
+          <label for="allergies">حساسیت دارویی (اختیاری)</label>
+          <input id="allergies" name="allergies" maxlength="500">
+          <button type="submit">ذخیرهٔ بیمار</button>
+        </form>
+        <h2 style="margin-top:24px">فهرست بیماران</h2>
+        <ul id="patients-list" aria-live="polite"></ul>
+      </section>
+      <section aria-labelledby="appointments-title">
+        <h2 id="appointments-title">نوبت‌دهی</h2>
+        <form id="appointment-form">
+          <label for="patient-id">بیمار</label>
+          <select id="patient-id" name="patientId" required></select>
+          <label for="provider-name">پزشک</label>
+          <input id="provider-name" name="providerName" required maxlength="120">
+          <label for="starts-at">شروع</label>
+          <input id="starts-at" name="startsAt" type="datetime-local" required>
+          <label for="ends-at">پایان</label>
+          <input id="ends-at" name="endsAt" type="datetime-local" required>
+          <label for="appointment-notes">یادداشت (اختیاری)</label>
+          <textarea id="appointment-notes" name="notes" maxlength="2000"></textarea>
+          <button id="save-appointment" type="submit" disabled>ثبت نوبت</button>
+        </form>
+        <h2 style="margin-top:24px">نوبت‌های ثبت‌شده</h2>
+        <ul id="appointments-list" aria-live="polite"></ul>
+      </section>
+    </div>
+    <p class="meta"><a href="./">بازگشت به طرح نمایشی</a></p>
+  </main>
+  <script type="module" src="./js/mvp.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#005CE6">
+  <link rel="icon" type="image/png" href="./images/image_2.png">
+  <title>ورود امن | مینادنتال</title>
+  <style>
+    :root { color-scheme: light; font-family: Tahoma, Arial, sans-serif; color: #0f172a; background: #f5f7fa; }
+    * { box-sizing: border-box; }
+    body { min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 24px; }
+    main { width: min(100%, 440px); background: white; border: 1px solid #e4eaf1; border-radius: 24px; padding: 32px; box-shadow: 0 18px 50px #0f172a12; }
+    h1 { margin: 0 0 8px; font-size: 24px; }
+    p { color: #475569; line-height: 1.8; }
+    label { display: block; margin: 18px 0 6px; font-weight: 600; }
+    input { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 10px; font: inherit; }
+    button { width: 100%; margin-top: 24px; border: 0; border-radius: 12px; padding: 13px; background: #005ce6; color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    [role="alert"], [role="status"] { margin-top: 18px; padding: 12px; border-radius: 10px; line-height: 1.7; }
+    [role="alert"] { color: #7f1d1d; background: #fee2e2; }
+    [role="status"] { color: #1e3a8a; background: #eff6ff; }
+    a { color: #005ce6; }
+    .back { display: inline-block; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>ورود به مینادنتال</h1>
+    <p>برای دسترسی به اطلاعات کلینیک، با حسابی که مدیر در Supabase ساخته وارد شوید.</p>
+    <form id="login-form">
+      <label for="email">ایمیل</label>
+      <input id="email" name="email" type="email" autocomplete="username" required>
+      <label for="password">گذرواژه</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <button id="submit" type="submit" disabled>ورود امن</button>
+    </form>
+    <div id="message" role="status" aria-live="polite">در حال بررسی تنظیمات اتصال…</div>
+    <a class="back" href="./">بازگشت به طرح نمایشی</a>
+  </main>
+  <script type="module" src="./js/login.js"></script>
+</body>
+</html>

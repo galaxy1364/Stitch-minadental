@@ -1,0 +1,180 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  MinaDentalApi,
+  SupabaseApiError,
+  SupabaseConfigurationError,
+} from "../js/supabase-api.js";
+
+class MemoryStorage {
+  values = new Map();
+  getItem(key) { return this.values.get(key) ?? null; }
+  setItem(key, value) { this.values.set(key, value); }
+  removeItem(key) { this.values.delete(key); }
+}
+
+function response(data, status = 200) {
+  return new Response(data === null ? "" : JSON.stringify(data), {
+    status,
+    headers: { "Content-Type": "application/json" },
+  });
+}
+
+function makeApi(fetchImpl, storage = new MemoryStorage()) {
+  return {
+    storage,
+    api: new MinaDentalApi({
+      url: "https://demo.supabase.co/",
+      anonKey: "public-anon-key",
+      fetchImpl,
+      storage,
+    }),
+  };
+}
+
+test("sign-in normalizes email and stores only the short-lived session", async () => {
+  let request;
+  const { api, storage } = makeApi(async (url, options) => {
+    request = { url, options };
+    return response({
+      access_token: "access",
+      refresh_token: "refresh",
+      expires_in: 3600,
+      user: { id: "staff-id", email: "staff@example.test" },
+    });
+  });
+
+  const session = await api.signIn(" Staff@Example.Test ", "password");
+
+  assert.equal(request.url, "https://demo.supabase.co/auth/v1/token?grant_type=password");
+  assert.deepEqual(JSON.parse(request.options.body), {
+    email: "staff@example.test",
+    password: "password",
+  });
+  assert.equal(session.user.id, "staff-id");
+  assert.equal(JSON.parse(storage.getItem("minadental.session.v1")).access_token, "access");
+});
+
+test("expired sessions refresh before a protected request", async () => {
+  const storage = new MemoryStorage();
+  storage.setItem("minadental.session.v1", JSON.stringify({
+    access_token: "expired",
+    refresh_token: "refresh",
+    expires_at: 1,
+    user: { id: "staff-id", email: "staff@example.test" },
+  }));
+  const calls = [];
+  const { api } = makeApi(async (url, options) => {
+    calls.push({ url, options });
+    if (url.includes("grant_type=refresh_token")) {
+      return response({
+        access_token: "fresh",
+        refresh_token: "next-refresh",
+        expires_in: 3600,
+        user: { id: "staff-id" },
+      });
+    }
+    return response([]);
+  }, storage);
+
+  await api.listPatients("clinic-id");
+
+  assert.match(calls[0].url, /grant_type=refresh_token/);
+  assert.equal(calls[1].options.headers.Authorization, "Bearer fresh");
+  assert.match(calls[1].url, /clinic_id=eq\.clinic-id/);
+});
+
+test("patient input is validated before sending data", async () => {
+  let calls = 0;
+  const { api } = makeApi(async () => {
+    calls += 1;
+    return response([]);
+  });
+
+  await assert.rejects(
+    api.createPatient("clinic-id", { firstName: "مینا", lastName: "", phone: "0912" }),
+    error => error instanceof SupabaseApiError && error.status === 400,
+  );
+  assert.equal(calls, 0);
+});
+
+test("appointment end must be later than start", async () => {
+  let calls = 0;
+  const { api, storage } = makeApi(async () => {
+    calls += 1;
+    return response([]);
+  });
+  storage.setItem("minadental.session.v1", JSON.stringify({
+    access_token: "access",
+    refresh_token: "refresh",
+    expires_at: Math.floor(Date.now() / 1000) + 3600,
+    user: { id: "staff-id" },
+  }));
+
+  await assert.rejects(
+    api.createAppointment("clinic-id", {
+      patientId: "patient-id",
+      providerName: "Dr Mina",
+      startsAt: "2026-12-29T10:00:00",
+      endsAt: "2026-12-29T09:30:00",
+    }),
+    error => error instanceof SupabaseApiError && error.status === 400,
+  );
+  assert.equal(calls, 0);
+});
+
+test("valid appointments are sent with the authenticated clinic scope", async () => {
+  const storage = new MemoryStorage();
+  storage.setItem("minadental.session.v1", JSON.stringify({
+    access_token: "access",
+    refresh_token: "refresh",
+    expires_at: Math.floor(Date.now() / 1000) + 3600,
+    user: { id: "staff-id" },
+  }));
+  let request;
+  const { api } = makeApi(async (url, options) => {
+    request = { url, options };
+    return response([{ id: "appointment-id" }]);
+  }, storage);
+
+  const appointment = await api.createAppointment("clinic-id", {
+    patientId: "patient-id",
+    providerName: "Dr Mina",
+    startsAt: "2026-12-29T10:00:00.000Z",
+    endsAt: "2026-12-29T10:30:00.000Z",
+  });
+
+  assert.equal(appointment.id, "appointment-id");
+  assert.equal(request.options.method, "POST");
+  assert.equal(request.options.headers.Authorization, "Bearer access");
+  assert.deepEqual(JSON.parse(request.options.body), {
+    clinic_id: "clinic-id",
+    patient_id: "patient-id",
+    provider_name: "Dr Mina",
+    starts_at: "2026-12-29T10:00:00.000Z",
+    ends_at: "2026-12-29T10:30:00.000Z",
+    notes: "",
+  });
+});
+
+test("server errors are returned to the caller instead of hidden", async () => {
+  const { api } = makeApi(async () => response({ message: "not authorized" }, 403));
+
+  await assert.rejects(
+    api.signIn("staff@example.test", "wrong"),
+    error => error instanceof SupabaseApiError &&
+      error.status === 403 &&
+      error.message === "not authorized",
+  );
+});
+
+test("unconfigured credentials fail closed", async () => {
+  const api = new MinaDentalApi({
+    url: "",
+    anonKey: "",
+    fetchImpl: async () => response([]),
+    storage: new MemoryStorage(),
+  });
+
+  await assert.rejects(api.listPatients("clinic-id"), SupabaseConfigurationError);
+});
