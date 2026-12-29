@@ -2,6 +2,8 @@
 
 The GitHub Pages entry point is `index.html`, which serves the reception dashboard. The screens from the Stitch archive are available through the dashboard navigation at their original app routes; the archive is kept in the repository. The fixed **ورود به نسخهٔ واقعی MVP** link opens the Supabase-backed patient and appointment workflow.
 
+This repository includes a product/dashboard UI skill and an architecture-review custom agent under `.github/skills/` and `.github/agents/`. They are adapted from the pinned `github/awesome-copilot` revision documented in `THIRD_PARTY_NOTICES.md`; the skill's dashboard playbook preserves existing design tokens and focuses on workflow clarity, responsive behavior, accessibility, and observable UI states.
+
 To preview locally, serve the repository root with a static HTTP server, for example:
 
 ```sh
