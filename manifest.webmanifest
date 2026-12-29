@@ -1,0 +1,10 @@
+{
+  "name": "مینادنتال",
+  "short_name": "مینادنتال",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F5F7FA",
+  "theme_color": "#005CE6",
+  "lang": "fa",
+  "dir": "rtl"
+}

@@ -1,0 +1,723 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="مینادنتال">
+  <link rel="icon" type="image/png" href="../images/image_2.png">
+  <link rel="apple-touch-icon" href="../images/image_2.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#005CE6">
+  <title>تقویم جامع شمسی و یادآور سراسری — MinaDental iOS 27</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-teal': '#005CE6',
+        'brand-amber': '#EA580C',
+        'success': '#047857',
+        'on-success': '#FFFFFF',
+        'success-container': '#D1FAE5',
+        'on-success-container': '#065F46',
+        'warning': '#B83B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDD5',
+        'on-warning-container': '#7C2D12',
+        'light-primary': '#005CE6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0066FF',
+        'light-on-primary-container': '#F2F8FF',
+        'light-secondary': '#B83B00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FB923C',
+        'light-on-secondary-container': '#431407',
+        'light-tertiary': '#6D28D9',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F3E8FF',
+        'light-on-tertiary-container': '#4C1D95',
+        'light-error': '#C81E1E',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'light-background': '#F5F7FA',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F5F7FA',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EEF2F6',
+        'light-surface-container': '#E6ECF2',
+        'light-surface-container-high': '#DCE4EC',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#EBF3FF',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#5B697D',
+        'light-outline-variant': '#E4EAF1',
+        'light-inverse-surface': '#0F172A',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#93C5FD',
+        'light-shadow': '#0F172A',
+        'light-scrim': '#0F172A',
+        'dark-primary': '#80D5CB',
+        'dark-on-primary': '#003733',
+        'dark-primary-container': '#0F766E',
+        'dark-on-primary-container': '#A3FAEF',
+        'dark-secondary': '#FFB599',
+        'dark-on-secondary': '#5A1C00',
+        'dark-secondary-container': '#F66018',
+        'dark-on-secondary-container': '#320C00',
+        'dark-tertiary': '#FFB598',
+        'dark-on-tertiary': '#552007',
+        'dark-tertiary-container': '#9C573A',
+        'dark-on-tertiary-container': '#FFE5DB',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121414',
+        'dark-on-background': '#E2E2E2',
+        'dark-surface': '#121414',
+        'dark-surface-dim': '#121414',
+        'dark-surface-bright': '#37393A',
+        'dark-surface-container-lowest': '#0C0F0F',
+        'dark-surface-container-low': '#1A1C1C',
+        'dark-surface-container': '#1E2020',
+        'dark-surface-container-high': '#282A2B',
+        'dark-surface-container-highest': '#333535',
+        'dark-on-surface': '#E2E2E2',
+        'dark-surface-variant': '#3E4947',
+        'dark-on-surface-variant': '#BDC9C6',
+        'dark-outline': '#889391',
+        'dark-outline-variant': '#3E4947',
+        'dark-inverse-surface': '#E2E2E2',
+        'dark-inverse-on-surface': '#2F3131',
+        'dark-inverse-primary': '#006A63',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'xs': '8px',
+        'sm': '10px',
+        'DEFAULT': '16px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Vazirmatn"', 'sans-serif'],
+        'headline': ['"Vazirmatn"', 'sans-serif'],
+        'title': ['"Vazirmatn"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    body {
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      overscroll-behavior-y: contain;
+    }
+    @keyframes iosPopIn {
+      0% { opacity: 0; transform: translateY(8px) scale(0.985); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .ios-panel-enter {
+      animation: iosPopIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .ios-tap {
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .ios-tap:active {
+      transform: scale(0.97);
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] w-full overflow-x-hidden flex flex-col bg-light-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest/85 backdrop-blur-xl border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <a href="../minadental-dashboard/MinaDentalDashboard.html" aria-label="بازگشت به داشبورد" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container shrink-0">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+      </a>
+      <div class="flex flex-col items-center min-w-0">
+        <h1 class="font-headline text-title-lg text-light-on-surface truncate" data-design-text-token="title-lg">تقویم شمسی و یادآور سراسری</h1>
+        <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">سه‌شنبه ۸ دی ۱۴۰۵</span>
+      </div>
+      <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="shrink-0 inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-warning-container text-on-warning-container font-label">
+        <span id="active-reminders-badge" class="text-label-sm" data-design-text-token="label-sm">۵ یادآور</span>
+      </span>
+    </header>
+
+    <main class="flex-1 w-full min-w-0 px-page-margin pt-gutter-md pb-28 flex flex-col gap-gutter-md" dir="rtl">
+
+      <!-- Full Interactive Shamsi Calendar Card -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-md text-right" aria-label="تقویم کامل شمسی ۱۴۰۵">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col">
+            <h2 id="cal-month-title" class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">دی ۱۴۰۵</h2>
+            <span id="cal-selected-subtitle" class="font-body text-label-sm text-light-primary" data-design-text-token="label-sm">انتخاب‌شده: سه‌شنبه ۸ دی ۱۴۰۵ (امروز)</span>
+          </div>
+          <div class="flex items-center gap-gutter-xs">
+            <button type="button" onclick="selectMonth(&#39;dey&#39;)" data-month-btn="dey" class="month-btn px-gutter-sm py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">دی</button>
+            <button type="button" onclick="selectMonth(&#39;bahman&#39;)" data-month-btn="bahman" class="month-btn px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">بهمن</button>
+            <button type="button" onclick="selectMonth(&#39;esfand&#39;)" data-month-btn="esfand" class="month-btn px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">اسفند</button>
+          </div>
+        </div>
+
+        <!-- RTL Weekday Headers (Shanbeh to Jomeh) -->
+        <div class="grid grid-cols-7 gap-1 text-center pt-gutter-xs border-t border-light-outline-variant">
+          <span class="font-label text-label-sm text-light-on-surface-variant py-1" data-design-text-token="label-sm">ش</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant py-1" data-design-text-token="label-sm">ی</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant py-1" data-design-text-token="label-sm">د</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant py-1" data-design-text-token="label-sm">س</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant py-1" data-design-text-token="label-sm">چ</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant py-1" data-design-text-token="label-sm">پ</span>
+          <span class="font-label text-label-sm text-light-error py-1" data-design-text-token="label-sm">ج</span>
+        </div>
+
+        <!-- Dynamic Shamsi Calendar Grid -->
+        <div id="shamsi-grid" class="grid grid-cols-7 gap-1.5 text-center"></div>
+
+        <!-- Calendar Legend -->
+        <div class="flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant text-label-sm">
+          <span class="inline-flex items-center gap-1 font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+            <span class="w-2 h-2 rounded-full bg-light-primary"></span> نوبت جراحی / ایمپلنت
+          </span>
+          <span class="inline-flex items-center gap-1 font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+            <span class="w-2 h-2 rounded-full bg-light-secondary"></span> سررسید چک / لابراتوار
+          </span>
+          <span class="inline-flex items-center gap-1 font-label text-label-sm text-light-error" data-design-text-token="label-sm">
+            تعطیل رسمی
+          </span>
+        </div>
+      </section>
+
+      <!-- Selected Day Multi-Unit Schedule -->
+      <section class="flex flex-col gap-gutter-sm text-right" aria-label="برنامه روزانه یونیت‌ها">
+        <div class="flex items-center justify-between">
+          <h2 id="agenda-heading" class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">برنامه سه‌شنبه ۸ دی ۱۴۰۵</h2>
+          <a href="../quick-booking/QuickBooking.html" class="inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+            <span data-design-text-token="label-sm">نوبت جدید</span>
+          </a>
+        </div>
+
+        <!-- Unit Filter Pills -->
+        <div class="flex items-center gap-gutter-xs overflow-x-auto no-scrollbar">
+          <button type="button" onclick="filterUnit(&#39;all&#39;, this)" class="unit-filter shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">همه رویدادها</button>
+          <button type="button" onclick="filterUnit(&#39;unit1&#39;, this)" class="unit-filter shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">یونیت ۱ (جراحی)</button>
+          <button type="button" onclick="filterUnit(&#39;unit2&#39;, this)" class="unit-filter shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">یونیت ۲ (ترمیمی)</button>
+          <button type="button" onclick="filterUnit(&#39;finance&#39;, this)" class="unit-filter shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">چک و لابراتوار</button>
+        </div>
+
+        <div id="daily-agenda-list" class="flex flex-col gap-gutter-sm"></div>
+      </section>
+
+      <!-- Global Smart Reminder Engine -->
+      <section class="flex flex-col gap-gutter-sm text-right" aria-label="مرکز یادآور هوشمند سراسری">
+        <div class="flex items-center justify-between">
+          <div class="flex flex-col">
+            <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">یادآور هوشمند سراسری</h2>
+            <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">پیگیری خودکار ایمپلنت، لابراتوار، چک صیادی و ری‌کال</span>
+          </div>
+          <button type="button" onclick="sendBulkReminders()" class="shrink-0 px-gutter-sm py-gutter-xs rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm">
+            <span data-design-text-token="label-sm">ارسال گروهی</span>
+          </button>
+        </div>
+
+        <!-- Reminder Category Pills -->
+        <div class="flex items-center gap-gutter-xs overflow-x-auto no-scrollbar">
+          <button type="button" onclick="filterReminders(&#39;all&#39;, this)" class="rem-filter shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">همه (۵)</button>
+          <button type="button" onclick="filterReminders(&#39;implant&#39;, this)" class="rem-filter shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">ایمپلنت و بخیه</button>
+          <button type="button" onclick="filterReminders(&#39;lab&#39;, this)" class="rem-filter shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">لابراتوار</button>
+          <button type="button" onclick="filterReminders(&#39;check&#39;, this)" class="rem-filter shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">چک صیادی</button>
+          <button type="button" onclick="filterReminders(&#39;recall&#39;, this)" class="rem-filter shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">ری‌کال ۶ماهه</button>
+        </div>
+
+        <div id="reminders-list" class="flex flex-col gap-gutter-sm">
+          <!-- Reminder 1: Implant Suture / Healing -->
+          <article data-rem-cat="implant" class="rem-card bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-xs bg-warning-container text-on-warning-container shrink-0">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">healing</span>
+                </span>
+                <div class="flex flex-col">
+                  <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">کشیدن بخیه و چک جراحی • امیرحسین کاظمی</h3>
+                  <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">دندان ┘ 6 • کاشت Straumann + پودر استخوان • سررسید: فردا ۹ دی</span>
+                </div>
+              </div>
+              <span class="shrink-0 px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">فوری</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
+              <button type="button" onclick="sendSingleReminder(this, &#39;امیرحسین کاظمی&#39;)" class="flex-1 py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">ارسال پیامک یادآور</button>
+              <button type="button" onclick="markReminderDone(this)" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-sm">انجام شد</button>
+            </div>
+          </article>
+
+          <!-- Reminder 2: Lab Return -->
+          <article data-rem-cat="lab" class="rem-card bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-xs bg-light-surface-variant text-light-primary shrink-0">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">science</span>
+                </span>
+                <div class="flex flex-col">
+                  <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">تحویل روکش زیرکونیا از لابراتوار • مریم کریمی</h3>
+                  <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">دندان ┐ 4 • لابراتوار پارس‌دنت • آماده تحویل به بیمار</span>
+                </div>
+              </div>
+              <span class="shrink-0 px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">امروز</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
+              <button type="button" onclick="sendSingleReminder(this, &#39;مریم کریمی&#39;)" class="flex-1 py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">هماهنگی نوبت تحویل</button>
+              <button type="button" onclick="markReminderDone(this)" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-sm">انجام شد</button>
+            </div>
+          </article>
+
+          <!-- Reminder 3: Sayadi Check Clearing -->
+          <article data-rem-cat="check" class="rem-card bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-xs bg-warning-container text-on-warning-container shrink-0">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">receipt_long</span>
+                </span>
+                <div class="flex flex-col">
+                  <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">وصول چک صیادی قسط دوم • رضا بهرامی</h3>
+                  <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">مبلغ ۸,۵۰۰,۰۰۰ ت • بانک ملت • سررسید: ۱۰ دی ۱۴۰۵</span>
+                </div>
+              </div>
+              <span class="shrink-0 font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">۱۰ دی</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
+              <button type="button" onclick="sendSingleReminder(this, &#39;رضا بهرامی&#39;)" class="flex-1 py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">پیامک یادآور موجودی</button>
+              <button type="button" onclick="markReminderDone(this)" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-sm">پاس شد</button>
+            </div>
+          </article>
+
+          <!-- Reminder 4: Implant Healing Stage 2 -->
+          <article data-rem-cat="implant" class="rem-card bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-xs bg-light-surface-variant text-light-primary shrink-0">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">medical_services</span>
+                </span>
+                <div class="flex flex-col">
+                  <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">مرحله ۲: بستن هیلینگ اباتمنت • زهرا هاشمی</h3>
+                  <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">دندان 4┘ و 5┘ • ۳ ماه پس از کاشت Osstem • ۱۵ دی ۱۴۰۵</span>
+                </div>
+              </div>
+              <span class="shrink-0 font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">۱۵ دی</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
+              <button type="button" onclick="sendSingleReminder(this, &#39;زهرا هاشمی&#39;)" class="flex-1 py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">رزرو نوبت هیلینگ</button>
+              <button type="button" onclick="markReminderDone(this)" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-sm">انجام شد</button>
+            </div>
+          </article>
+
+          <!-- Reminder 5: 6-month Recall -->
+          <article data-rem-cat="recall" class="rem-card bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-xs bg-success-container text-on-success-container shrink-0">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">event_repeat</span>
+                </span>
+                <div class="flex flex-col">
+                  <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">چکاپ و جرم‌گیری ۶ماهه • سارا محمدی</h3>
+                  <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">آخرین ویزیت: ۸ تیر ۱۴۰۵ • شامل ۱۵٪ تخفیف وفاداری</span>
+                </div>
+              </div>
+              <span class="shrink-0 px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">ری‌کال</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
+              <button type="button" onclick="sendSingleReminder(this, &#39;سارا محمدی&#39;)" class="flex-1 py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">ارسال دعوت‌نامه چکاپ</button>
+              <button type="button" onclick="markReminderDone(this)" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-sm">انجام شد</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- BluBank Floating Glass Bottom Dock -->
+    <nav aria-label="ناوبری پایین" class="fixed bottom-3 inset-x-4 max-w-[358px] mx-auto z-30 rounded-full bg-light-surface-container-lowest/85 backdrop-blur-2xl border border-light-outline-variant/80 shadow-lg p-1.5 flex items-center justify-between gap-1">
+      <a href="../minadental-dashboard/MinaDentalDashboard.html" class="flex-1 py-1.5 rounded-full text-light-on-surface-variant flex flex-col items-center justify-center gap-0.5">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm">داشبورد</span>
+      </a>
+      <a href="../quick-booking/QuickBooking.html" aria-current="page" class="flex-1 py-1.5 rounded-full bg-light-primary text-light-on-primary shadow-sm flex flex-col items-center justify-center gap-0.5">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">event_available</span>
+        <span class="font-label text-label-sm">نوبت</span>
+      </a>
+      <a href="../patient-record/PatientDentalChart.html" class="flex-1 py-1.5 rounded-full text-light-on-surface-variant flex flex-col items-center justify-center gap-0.5">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">dentistry</span>
+        <span class="font-label text-label-sm">پرونده</span>
+      </a>
+      <a href="../billing-installments/BillingInstallments.html" class="flex-1 py-1.5 rounded-full text-light-on-surface-variant flex flex-col items-center justify-center gap-0.5">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">point_of_sale</span>
+        <span class="font-label text-label-sm">صندوق</span>
+      </a>
+      <a href="../financial-analytics/FinancialAnalytics.html" class="flex-1 py-1.5 rounded-full text-light-on-surface-variant flex flex-col items-center justify-center gap-0.5">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">monitoring</span>
+        <span class="font-label text-label-sm">مالی</span>
+      </a>
+    </nav>
+
+    <!-- Toast -->
+    <div id="toast" role="status" aria-live="polite" hidden class="fixed bottom-24 inset-x-4 max-w-[358px] mx-auto z-40 bg-light-inverse-surface text-light-inverse-on-surface px-gutter-lg py-gutter-md rounded-md shadow-lg font-body text-body-md text-center"></div>
+
+  </div>
+
+  <script>
+    var hapticCtx = null;
+    function triggerHaptic(type) {
+      try {
+        if (navigator.vibrate) {
+          if (type === 'success') navigator.vibrate([12, 30, 18]);
+          else if (type === 'warning') navigator.vibrate([18, 25, 18]);
+          else if (type === 'medium') navigator.vibrate(14);
+          else navigator.vibrate(8);
+        }
+        var AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!hapticCtx) hapticCtx = new AudioCtx();
+        if (hapticCtx.state === 'suspended') hapticCtx.resume();
+        var osc = hapticCtx.createOscillator();
+        var gain = hapticCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(type === 'success' ? 980 : (type === 'medium' ? 680 : 520), hapticCtx.currentTime);
+        gain.gain.setValueAtTime(0.015, hapticCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, hapticCtx.currentTime + 0.025);
+        osc.connect(gain);
+        gain.connect(hapticCtx.destination);
+        osc.start();
+        osc.stop(hapticCtx.currentTime + 0.025);
+      } catch (e) {}
+    }
+
+    var faDigits = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+    function toFa(n) {
+      return String(n).replace(/\d/g, function (d) { return faDigits[Number(d)]; });
+    }
+
+    var monthsData = {
+      dey: {
+        name: 'دی ۱۴۰۵',
+        days: 30,
+        startCol: 3, // 1 Dey 1405 = Seshanbeh, so 8 Dey 1405 = Seshanbeh
+        today: 8,
+        holidays: [4, 11, 13, 18, 25], // Fridays + 13 Dey (Veladat Imam Ali)
+        specialHolidayName: { 13: 'ولادت حضرت علی (ع) و روز پدر' },
+        clinicalDays: [8, 9, 10, 15, 18, 24],
+        financeDays: [8, 10, 16, 25]
+      },
+      bahman: {
+        name: 'بهمن ۱۴۰۵',
+        days: 30,
+        startCol: 5, // 1 Bahman 1405 = Panjshanbeh
+        today: null,
+        holidays: [2, 9, 15, 16, 22, 23, 30], // Fridays + 15 Bahman + 22 Bahman
+        specialHolidayName: { 15: 'نیمه شعبان', 22: 'پیروزی انقلاب اسلامی' },
+        clinicalDays: [2, 5, 12, 19, 26],
+        financeDays: [5, 14, 20, 28]
+      },
+      esfand: {
+        name: 'اسفند ۱۴۰۵',
+        days: 29,
+        startCol: 0, // 1 Esfand 1405 = Shanbeh
+        today: null,
+        holidays: [7, 14, 21, 28, 29],
+        specialHolidayName: { 29: 'روز ملی شدن صنعت نفت' },
+        clinicalDays: [3, 7, 11, 17, 24],
+        financeDays: [4, 12, 25]
+      }
+    };
+
+    var sampleAgendas = {
+      'dey-8': [
+        { unit: 'unit1', time: '۱۰:۳۰', title: 'امیرحسین کاظمی • کاشت ایمپلنت + GBR', detail: 'دندان ┘ 6 • فیکسچر Straumann • دکتر مینا رضایی', badge: 'در حال انجام', badgeTone: 'success' },
+        { unit: 'unit2', time: '۱۱:۳۰', title: 'مهسا تهرانی • عصب‌کشی و ترمیم', detail: 'دندان ┌ 5 • بیمه تکمیلی دانا • دکتر امیرعلی شریفی', badge: 'تایید پیامکی', badgeTone: 'neutral' },
+        { unit: 'finance', time: '۱۳:۰۰', title: 'تحویل روکش زیرکونیا از لابراتوار پارس‌دنت', detail: 'پرونده مریم کریمی • دندان ┐ 4 • چک نهایی', badge: 'لابراتوار', badgeTone: 'warning' },
+        { unit: 'unit1', time: '۱۶:۳۰', title: 'زهرا هاشمی • جراحی ایمپلنت دو مرحله‌ای', detail: 'دندان 4┘ و 5┘ • فیکسچر Osstem + CBCT', badge: 'یونیت ۱', badgeTone: 'neutral' }
+      ],
+      'dey-9': [
+        { unit: 'unit1', time: '۰۹:۳۰', title: 'امیرحسین کاظمی • کشیدن بخیه و ویزیت پس از جراحی', detail: 'دندان ┘ 6 • ویزیت رایگان کنترل بافت نرم', badge: 'یادآور فعال', badgeTone: 'warning' },
+        { unit: 'unit2', time: '۱۱:۰۰', title: 'علی اکبری • جرم‌گیری و بروساژ کامل', detail: 'فک بالا و پایین • تعرفه تامین اجتماعی', badge: 'تایید شده', badgeTone: 'success' }
+      ],
+      'dey-10': [
+        { unit: 'finance', time: '۱۰:۰۰', title: 'سررسید چک صیادی رضا بهرامی', detail: 'مبلغ ۸,۵۰۰,۰۰۰ ت • بانک ملت • کد صیادی ثبت‌شده', badge: 'سررسید چک', badgeTone: 'warning' },
+        { unit: 'unit1', time: '۱۷:۰۰', title: 'حسین مرادی • سینوس لیفت بسته + پودر استخوان', detail: 'دندان ┐ 6 • ۲ گرم Bio-Oss + ممبران', badge: 'جراحی', badgeTone: 'neutral' }
+      ]
+    };
+
+    var currentMonth = 'dey';
+    var selectedDay = 8;
+    var activeUnitFilter = 'all';
+    var weekdayNames = ['شنبه', 'یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنج‌شنبه', 'جمعه'];
+
+    function selectMonth(m) {
+      triggerHaptic('light');
+      currentMonth = m;
+      selectedDay = m === 'dey' ? 8 : 1;
+      document.querySelectorAll('.month-btn').forEach(function (btn) {
+        var isSel = btn.getAttribute('data-month-btn') === m;
+        btn.classList.toggle('bg-light-primary', isSel);
+        btn.classList.toggle('text-light-on-primary', isSel);
+        btn.classList.toggle('bg-light-surface-container-low', !isSel);
+        btn.classList.toggle('border', !isSel);
+        btn.classList.toggle('border-light-outline-variant', !isSel);
+        btn.classList.toggle('text-light-on-surface-variant', !isSel);
+      });
+      renderCalendar();
+      renderAgenda();
+    }
+
+    function renderCalendar() {
+      var data = monthsData[currentMonth];
+      document.getElementById('cal-month-title').textContent = data.name;
+      var grid = document.getElementById('shamsi-grid');
+      grid.innerHTML = '';
+
+      for (var i = 0; i < data.startCol; i++) {
+        var empty = document.createElement('div');
+        empty.className = 'h-10';
+        grid.appendChild(empty);
+      }
+
+      for (var d = 1; d <= data.days; d++) {
+        (function (dayNum) {
+          var isToday = data.today === dayNum;
+          var isSelected = selectedDay === dayNum;
+          var isHoliday = data.holidays.indexOf(dayNum) !== -1;
+          var hasClinic = data.clinicalDays.indexOf(dayNum) !== -1;
+          var hasFin = data.financeDays.indexOf(dayNum) !== -1;
+
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.onclick = function () {
+            triggerHaptic('light');
+            selectedDay = dayNum;
+            renderCalendar();
+            renderAgenda();
+          };
+
+          var baseCls = 'ios-tap h-11 rounded-sm flex flex-col items-center justify-center gap-0.5 transition-colors duration-state-change ';
+          if (isSelected) {
+            baseCls += 'bg-light-primary text-light-on-primary shadow-sm';
+          } else if (isToday) {
+            baseCls += 'bg-light-surface-variant text-light-primary border border-light-primary';
+          } else if (isHoliday) {
+            baseCls += 'bg-light-error-container/40 text-light-error hover:bg-light-error-container/70';
+          } else {
+            baseCls += 'bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container';
+          }
+          btn.className = baseCls;
+
+          var numSpan = document.createElement('span');
+          numSpan.className = 'font-mono text-mono-sm tabular-nums leading-none';
+          numSpan.textContent = toFa(dayNum);
+          btn.appendChild(numSpan);
+
+          var dots = document.createElement('span');
+          dots.className = 'flex items-center gap-0.5 h-1.5';
+          if (hasClinic) {
+            var d1 = document.createElement('span');
+            d1.className = 'w-1.5 h-1.5 rounded-full ' + (isSelected ? 'bg-light-on-primary' : 'bg-light-primary');
+            dots.appendChild(d1);
+          }
+          if (hasFin) {
+            var d2 = document.createElement('span');
+            d2.className = 'w-1.5 h-1.5 rounded-full ' + (isSelected ? 'bg-light-on-primary-container' : 'bg-light-secondary');
+            dots.appendChild(d2);
+          }
+          btn.appendChild(dots);
+          grid.appendChild(btn);
+        })(d);
+      }
+
+      var colIdx = (data.startCol + selectedDay - 1) % 7;
+      var wName = weekdayNames[colIdx];
+      var extra = data.specialHolidayName[selectedDay] ? ' • ' + data.specialHolidayName[selectedDay] : (data.today === selectedDay ? ' (امروز)' : '');
+      var fullLabel = wName + ' ' + toFa(selectedDay) + ' ' + data.name + extra;
+      document.getElementById('cal-selected-subtitle').textContent = 'انتخاب‌شده: ' + fullLabel;
+      document.getElementById('agenda-heading').textContent = 'برنامه ' + wName + ' ' + toFa(selectedDay) + ' ' + data.name;
+    }
+
+    function filterUnit(u, btn) {
+      triggerHaptic('light');
+      activeUnitFilter = u;
+      document.querySelectorAll('.unit-filter').forEach(function (b) {
+        b.classList.remove('bg-light-primary', 'text-light-on-primary');
+        b.classList.add('bg-light-surface-container-lowest', 'border', 'border-light-outline-variant', 'text-light-on-surface-variant');
+      });
+      btn.classList.add('bg-light-primary', 'text-light-on-primary');
+      btn.classList.remove('bg-light-surface-container-lowest', 'border', 'border-light-outline-variant', 'text-light-on-surface-variant');
+      renderAgenda();
+    }
+
+    function renderAgenda() {
+      var key = currentMonth + '-' + selectedDay;
+      var items = sampleAgendas[key] || [
+        { unit: 'unit1', time: '۱۰:۰۰', title: 'پذیرش و ویزیت عمومی یونیت ۱', detail: 'ظرفیت نوبت‌دهی باز است • تقویم شمسی ۱۴۰۵', badge: 'ظرفیت باز', badgeTone: 'neutral' }
+      ];
+      var filtered = items.filter(function (it) {
+        return activeUnitFilter === 'all' || it.unit === activeUnitFilter;
+      });
+      var container = document.getElementById('daily-agenda-list');
+      container.innerHTML = '';
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md text-center font-body text-body-md text-light-on-surface-variant">رویدادی برای این فیلتر در این تاریخ ثبت نشده است.</div>';
+        return;
+      }
+
+      filtered.forEach(function (it) {
+        var badgeCls = it.badgeTone === 'success'
+          ? 'bg-success-container text-on-success-container'
+          : (it.badgeTone === 'warning' ? 'bg-warning-container text-on-warning-container' : 'bg-light-surface-variant text-light-on-surface-variant');
+        var card = document.createElement('article');
+        card.className = 'ios-panel-enter bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex items-center justify-between gap-gutter-sm';
+        card.innerHTML =
+          '<div class="flex items-center gap-gutter-sm min-w-0">' +
+            '<span class="font-mono text-mono-sm text-light-primary bg-light-surface-variant px-gutter-sm py-gutter-xs rounded-sm tabular-nums shrink-0">' + it.time + '</span>' +
+            '<div class="flex flex-col min-w-0">' +
+              '<h3 class="font-title text-title-md text-light-on-surface truncate">' + it.title + '</h3>' +
+              '<span class="font-body text-label-sm text-light-on-surface-variant truncate">' + it.detail + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<span class="shrink-0 px-gutter-sm py-gutter-xs rounded-sm font-label text-label-sm ' + badgeCls + '">' + it.badge + '</span>';
+        container.appendChild(card);
+      });
+    }
+
+    function filterReminders(cat, btn) {
+      triggerHaptic('light');
+      document.querySelectorAll('.rem-filter').forEach(function (b) {
+        b.classList.remove('bg-light-primary', 'text-light-on-primary');
+        b.classList.add('bg-light-surface-container-lowest', 'border', 'border-light-outline-variant', 'text-light-on-surface-variant');
+      });
+      btn.classList.add('bg-light-primary', 'text-light-on-primary');
+      btn.classList.remove('bg-light-surface-container-lowest', 'border', 'border-light-outline-variant', 'text-light-on-surface-variant');
+
+      document.querySelectorAll('.rem-card').forEach(function (card) {
+        var c = card.getAttribute('data-rem-cat');
+        card.hidden = (cat !== 'all' && c !== cat);
+      });
+    }
+
+    function sendSingleReminder(btn, name) {
+      triggerHaptic('success');
+      btn.textContent = 'ارسال شد ✓';
+      btn.classList.remove('bg-light-primary', 'text-light-on-primary', 'bg-light-error', 'text-light-on-error');
+      btn.classList.add('bg-success-container', 'text-on-success-container');
+      showToast('پیامک یادآور استاندارد برای ' + name + ' ارسال شد.');
+    }
+
+    function markReminderDone(btn) {
+      triggerHaptic('medium');
+      var card = btn.closest('.rem-card');
+      if (card) {
+        card.classList.add('opacity-50');
+        btn.textContent = 'تکمیل شد';
+        btn.disabled = true;
+        showToast('یادآور در پرونده بیمار به عنوان انجام‌شده ثبت شد.');
+      }
+    }
+
+    function sendBulkReminders() {
+      triggerHaptic('success');
+      showToast('۵ پیامک یادآور هوشمند (ایمپلنت، لابراتوار، چک و ری‌کال) در صف ارسال قرار گرفت.');
+    }
+
+    var toastTimer = null;
+    function showToast(msg) {
+      var el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { el.hidden = true; }, 2600);
+    }
+
+    renderCalendar();
+    renderAgenda();
+  </script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', function () {
+        try { navigator.serviceWorker.register('../sw.js'); } catch (e) {}
+      });
+    }
+  </script>
+
+
+</body></html>

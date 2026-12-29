@@ -1,0 +1,827 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="مینادنتال">
+  <link rel="icon" type="image/png" href="../images/image_2.png">
+  <link rel="apple-touch-icon" href="../images/image_2.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#005CE6">
+  <title>مدیریت ایمپلنت، لابراتوار و چک‌ها — MinaDental iOS 27</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-teal': '#005CE6',
+        'brand-amber': '#EA580C',
+        'success': '#047857',
+        'on-success': '#FFFFFF',
+        'success-container': '#D1FAE5',
+        'on-success-container': '#065F46',
+        'warning': '#B83B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDD5',
+        'on-warning-container': '#7C2D12',
+        'light-primary': '#005CE6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0066FF',
+        'light-on-primary-container': '#F2F8FF',
+        'light-secondary': '#B83B00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FB923C',
+        'light-on-secondary-container': '#431407',
+        'light-tertiary': '#6D28D9',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F3E8FF',
+        'light-on-tertiary-container': '#4C1D95',
+        'light-error': '#C81E1E',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'light-background': '#F5F7FA',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F5F7FA',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EEF2F6',
+        'light-surface-container': '#E6ECF2',
+        'light-surface-container-high': '#DCE4EC',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#EBF3FF',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#5B697D',
+        'light-outline-variant': '#E4EAF1',
+        'light-inverse-surface': '#0F172A',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#93C5FD',
+        'light-shadow': '#0F172A',
+        'light-scrim': '#0F172A',
+        'dark-primary': '#80D5CB',
+        'dark-on-primary': '#003733',
+        'dark-primary-container': '#0F766E',
+        'dark-on-primary-container': '#A3FAEF',
+        'dark-secondary': '#FFB599',
+        'dark-on-secondary': '#5A1C00',
+        'dark-secondary-container': '#F66018',
+        'dark-on-secondary-container': '#320C00',
+        'dark-tertiary': '#FFB598',
+        'dark-on-tertiary': '#552007',
+        'dark-tertiary-container': '#9C573A',
+        'dark-on-tertiary-container': '#FFE5DB',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121414',
+        'dark-on-background': '#E2E2E2',
+        'dark-surface': '#121414',
+        'dark-surface-dim': '#121414',
+        'dark-surface-bright': '#37393A',
+        'dark-surface-container-lowest': '#0C0F0F',
+        'dark-surface-container-low': '#1A1C1C',
+        'dark-surface-container': '#1E2020',
+        'dark-surface-container-high': '#282A2B',
+        'dark-surface-container-highest': '#333535',
+        'dark-on-surface': '#E2E2E2',
+        'dark-surface-variant': '#3E4947',
+        'dark-on-surface-variant': '#BDC9C6',
+        'dark-outline': '#889391',
+        'dark-outline-variant': '#3E4947',
+        'dark-inverse-surface': '#E2E2E2',
+        'dark-inverse-on-surface': '#2F3131',
+        'dark-inverse-primary': '#006A63',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'xs': '8px',
+        'sm': '10px',
+        'DEFAULT': '16px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Vazirmatn"', 'sans-serif'],
+        'headline': ['"Vazirmatn"', 'sans-serif'],
+        'title': ['"Vazirmatn"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    body {
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      overscroll-behavior-y: contain;
+    }
+    @keyframes iosPopIn {
+      0% { opacity: 0; transform: translateY(8px) scale(0.985); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .ios-panel-enter {
+      animation: iosPopIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .ios-tap {
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .ios-tap:active {
+      transform: scale(0.97);
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] w-full overflow-x-hidden flex flex-col bg-light-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest/85 backdrop-blur-xl border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <a href="../minadental-dashboard/MinaDentalDashboard.html" aria-label="بازگشت به داشبورد" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container shrink-0">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+      </a>
+      <div class="flex flex-col items-center min-w-0">
+        <h1 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">ایمپلنت، لابراتوار و چک‌ها</h1>
+        <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">سه‌شنبه ۸ دی ۱۴۰۵</span>
+      </div>
+      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="shrink-0 inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label">
+        <span class="text-label-sm" data-design-text-token="label-sm">هوشمند</span>
+      </span>
+    </header>
+
+    <main class="flex-1 w-full min-w-0 px-page-margin pt-gutter-md pb-28 flex flex-col gap-gutter-md" dir="rtl">
+
+      <!-- 3-Way QBank Pill Segmented Tabs (Implant / Lab / Sayadi Checks) -->
+      <nav aria-label="بخش‌های تخصصی" class="bg-light-surface-container-low border border-light-outline-variant rounded-full p-1">
+        <div class="grid grid-cols-3 gap-1">
+          <button type="button" id="tab-btn-implant" onclick="switchSection(&#39;implant&#39;)" class="py-gutter-xs px-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm text-center shadow-sm transition-colors">مراحل ایمپلنت</button>
+          <button type="button" id="tab-btn-lab" onclick="switchSection(&#39;lab&#39;)" class="py-gutter-xs px-1 rounded-full text-light-on-surface-variant font-label text-label-sm text-center transition-colors">لابراتوار</button>
+          <button type="button" id="tab-btn-checks" onclick="switchSection(&#39;checks&#39;)" class="py-gutter-xs px-1 rounded-full text-light-on-surface-variant font-label text-label-sm text-center transition-colors">چک صیادی</button>
+        </div>
+      </nav>
+
+      <!-- SECTION 1: جراحی ایمپلنت، GBR، چند دندان و نوبت‌دهی مراحل -->
+      <section id="sec-implant" class="flex flex-col gap-gutter-md text-right">
+
+        <!-- Multi-Tooth Palmer Selector (Implant vs Extraction) -->
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">انتخاب چند دندان (چارت پالمر L)</h2>
+            <span id="palmer-count-badge" class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">۲ کاشت • ۱ کشیدن</span>
+          </div>
+
+          <!-- Mode Toggle: Implant vs Extraction -->
+          <div class="grid grid-cols-2 gap-gutter-xs">
+            <button type="button" id="mode-implant-btn" onclick="setToothMode(&#39;implant&#39;)" class="py-1.5 px-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm text-center">کاشت ایمپلنت</button>
+            <button type="button" id="mode-extract-btn" onclick="setToothMode(&#39;extract&#39;)" class="py-1.5 px-2 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-sm text-center">کشیدن دندان</button>
+          </div>
+
+          <!-- Palmer Cross (+) -->
+          <div class="grid grid-cols-2 pt-1" dir="ltr">
+            <div class="border-b-2 border-r-2 border-light-primary p-1 grid grid-cols-8 gap-0.5">
+              <button type="button" onclick="toggleMultiTooth(this, &#39;8 ┘&#39;)" class="mt-btn py-1 rounded-xs bg-light-error-container text-light-on-error-container font-mono text-label-sm text-center" data-state="extract">8</button>
+              <button type="button" onclick="toggleMultiTooth(this, &#39;7 ┘&#39;)" class="mt-btn py-1 rounded-xs bg-light-surface-container-low text-light-on-surface font-mono text-label-sm text-center" data-state="none">7</button>
+              <button type="button" onclick="toggleMultiTooth(this, &#39;6 ┘&#39;)" class="mt-btn py-1 rounded-xs bg-light-surface-container-low text-light-on-surface font-mono text-label-sm text-center" data-state="none">6</button>
+              <button type="button" onclick="toggleMultiTooth(this, &#39;5 ┘&#39;)" class="mt-btn py-1 rounded-xs bg-light-surface-container-low text-light-on-surface font-mono text-label-sm text-center" data-state="none">5</button>
+              <button type="button" onclick="toggleMultiTooth(this, &#39;4 ┘&#39;)" class="mt-btn py-1 rounded-xs bg-light-surface-container-low text-light-on-surface font-mono text-label-sm text-center" data-state="none">4</button>
+              <button type="button" onclick="toggleMultiTooth(this, &#39;3 ┘&#39;)" class="mt-btn py-1 rounded-xs bg-light-surface-container-low text-light-on-surface font-mono text-label-sm text-center" data-state="none">3</button>
+              <button type="button" onclick="toggleMultiTooth(this, &#39;2 ┘&#39;)" class="mt-btn py-1 rounded-xs bg-light-surface-container-low text-light-on-surface font-mono text-label-sm text-center" data-state="none">2</button>
+              <button type="button" onclick="toggleMultiTooth(this, &#39;1 ┘&#39;)" class="mt-btn py-1 rounded-xs bg-light-surface-container-low text-light-on-surface font-mono text-label-sm text-center" data-state="none">1</button>
+            </div>
+            <div class="border-b-2 border-light-primary p-1 grid grid-cols-8 gap-0.5">
+              <button type="button" onclick="toggleMultiTooth(this, &#39;└ 1&#39;)" class="mt-btn py-1 rounded-xs bg-light-surface-container-low text-light-on-surface font-mono text-label-sm text-center" data-state="none">1</button>
+              <button type="button" onclick="toggleMultiTooth(this, &#39;└ 2&#39;)" class="mt-btn py-1 rounded-xs bg-light-surface-container-low text-light-on-surface font-mono text-label-sm text-center" data-state="none">2</button>
+              <button type="button" onclick="toggleMultiTooth(this, &#39;└ 3&#39;)" class="mt-btn py-1 rounded-xs bg-light-surface-container-low text-light-on-surface font-mono text-label-sm text-center" data-state="none">3</button>
+              <button type="button" onclick="toggleMultiTooth(this, &#39;└ 4&#39;)" class="mt-btn py-1 rounded-xs bg-light-surface-container-low text-light-on-surface font-mono text-label-sm text-center" data-state="none">4</button>
+              <button type="button" onclick="toggleMultiTooth(this, &#39;└ 5&#39;)" class="mt-btn py-1 rounded-xs bg-light-surface-container-low text-light-on-surface font-mono text-label-sm text-center" data-state="none">5</button>
+              <button type="button" onclick="toggleMultiTooth(this, &#39;└ 6&#39;)" class="mt-btn py-1 rounded-xs bg-light-surface-container-low text-light-on-surface font-mono text-label-sm text-center" data-state="none">6</button>
+              <button type="button" onclick="toggleMultiTooth(this, &#39;└ 7&#39;)" class="mt-btn py-1 rounded-xs bg-light-surface-container-low text-light-on-surface font-mono text-label-sm text-center" data-state="none">7</button>
+              <button type="button" onclick="toggleMultiTooth(this, &#39;└ 8&#39;)" class="mt-btn py-1 rounded-xs bg-light-surface-container-low text-light-on-surface font-mono text-label-sm text-center" data-state="none">8</button>
+            </div>
+            <div class="border-r-2 border-light-primary p-1 grid grid-cols-8 gap-0.5">
+              <button type="button" onclick="toggleMultiTooth(this, &#39;8 ┐&#39;)" class="mt-btn py-1 rounded-xs bg-light-surface-container-low text-light-on-surface font-mono text-label-sm text-center" data-state="none">8</button>
+              <button type="button" onclick="toggleMultiTooth(this, &#39;7 ┐&#39;)" class="mt-btn py-1 rounded-xs bg-light-surface-container-low text-light-on-surface font-mono text-label-sm text-center" data-state="none">7</button>
+              <button type="button" onclick="toggleMultiTooth(this, &#39;6 ┐&#39;)" class="mt-btn py-1 rounded-xs bg-light-surface-container-low text-light-on-surface font-mono text-label-sm text-center" data-state="none">6</button>
+              <button type="button" onclick="toggleMultiTooth(this, &#39;5 ┐&#39;)" class="mt-btn py-1 rounded-xs bg-light-surface-container-low text-light-on-surface font-mono text-label-sm text-center" data-state="none">5</button>
+              <button type="button" onclick="toggleMultiTooth(this, &#39;4 ┐&#39;)" class="mt-btn py-1 rounded-xs bg-light-surface-container-low text-light-on-surface font-mono text-label-sm text-center" data-state="none">4</button>
+              <button type="button" onclick="toggleMultiTooth(this, &#39;3 ┐&#39;)" class="mt-btn py-1 rounded-xs bg-light-surface-container-low text-light-on-surface font-mono text-label-sm text-center" data-state="none">3</button>
+              <button type="button" onclick="toggleMultiTooth(this, &#39;2 ┐&#39;)" class="mt-btn py-1 rounded-xs bg-light-surface-container-low text-light-on-surface font-mono text-label-sm text-center" data-state="none">2</button>
+              <button type="button" onclick="toggleMultiTooth(this, &#39;1 ┐&#39;)" class="mt-btn py-1 rounded-xs bg-light-surface-container-low text-light-on-surface font-mono text-label-sm text-center" data-state="none">1</button>
+            </div>
+            <div class="p-1 grid grid-cols-8 gap-0.5">
+              <button type="button" onclick="toggleMultiTooth(this, &#39;┌ 1&#39;)" class="mt-btn py-1 rounded-xs bg-light-surface-container-low text-light-on-surface font-mono text-label-sm text-center" data-state="none">1</button>
+              <button type="button" onclick="toggleMultiTooth(this, &#39;┌ 2&#39;)" class="mt-btn py-1 rounded-xs bg-light-surface-container-low text-light-on-surface font-mono text-label-sm text-center" data-state="none">2</button>
+              <button type="button" onclick="toggleMultiTooth(this, &#39;┌ 3&#39;)" class="mt-btn py-1 rounded-xs bg-light-surface-container-low text-light-on-surface font-mono text-label-sm text-center" data-state="none">3</button>
+              <button type="button" onclick="toggleMultiTooth(this, &#39;┌ 4&#39;)" class="mt-btn py-1 rounded-xs bg-light-surface-container-low text-light-on-surface font-mono text-label-sm text-center" data-state="none">4</button>
+              <button type="button" onclick="toggleMultiTooth(this, &#39;┌ 5&#39;)" class="mt-btn py-1 rounded-xs bg-light-primary text-light-on-primary font-mono text-label-sm text-center" data-state="implant">5</button>
+              <button type="button" onclick="toggleMultiTooth(this, &#39;┌ 6&#39;)" class="mt-btn py-1 rounded-xs bg-light-primary text-light-on-primary font-mono text-label-sm text-center" data-state="implant">6</button>
+              <button type="button" onclick="toggleMultiTooth(this, &#39;┌ 7&#39;)" class="mt-btn py-1 rounded-xs bg-light-surface-container-low text-light-on-surface font-mono text-label-sm text-center" data-state="none">7</button>
+              <button type="button" onclick="toggleMultiTooth(this, &#39;┌ 8&#39;)" class="mt-btn py-1 rounded-xs bg-light-surface-container-low text-light-on-surface font-mono text-label-sm text-center" data-state="none">8</button>
+            </div>
+          </div>
+
+          <div id="selected-teeth-summary" class="bg-light-surface-container-low rounded-sm px-gutter-sm py-gutter-xs font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+            کاشت ایمپلنت: ┌ 5، ┌ 6 • کشیدن دندان: 8 ┘
+          </div>
+        </div>
+
+        <!-- Surgical Protocol (2-Stage / 3-Stage) + GBR / Bone / Membrane / Sinus Lift -->
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">پروتکل جراحی و بازسازی (GBR)</h2>
+            <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">محاسبه دستمزد</span>
+          </div>
+
+          <!-- 2-Stage vs 3-Stage Selector -->
+          <div class="grid grid-cols-3 gap-gutter-xs">
+            <button type="button" onclick="setProtocol(this, 1)" class="proto-btn py-gutter-xs px-1 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface text-center">تک‌مرحله‌ای</button>
+            <button type="button" onclick="setProtocol(this, 2)" class="proto-btn py-gutter-xs px-1 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm text-center shadow-sm">دومرحله‌ای</button>
+            <button type="button" onclick="setProtocol(this, 3)" class="proto-btn py-gutter-xs px-1 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface text-center">سه‌مرحله‌ای (GBR)</button>
+          </div>
+
+          <!-- Bone Powder, Membrane, Graft, GBR, Sinus Lift Add-ons -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">افزودن مواد و جراحی جانبی مرحله جراحی</span>
+            <div class="grid grid-cols-2 gap-gutter-xs">
+              <button type="button" onclick="toggleAddon(this, 4500000)" class="addon-btn py-gutter-xs px-gutter-sm rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-between" data-active="1">
+                <span>پودر استخوان</span>
+                <span class="font-mono tabular-nums">۴.۵ م</span>
+              </button>
+              <button type="button" onclick="toggleAddon(this, 3800000)" class="addon-btn py-gutter-xs px-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-sm flex items-center justify-between" data-active="0">
+                <span>ممبران کلاژنی</span>
+                <span class="font-mono tabular-nums">۳.۸ م</span>
+              </button>
+              <button type="button" onclick="toggleAddon(this, 2500000)" class="addon-btn py-gutter-xs px-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-sm flex items-center justify-between" data-active="0">
+                <span>گرفت و پیوند لثه</span>
+                <span class="font-mono tabular-nums">۲.۵ م</span>
+              </button>
+              <button type="button" onclick="toggleAddon(this, 5000000)" class="addon-btn py-gutter-xs px-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-sm flex items-center justify-between" data-active="0">
+                <span>بازسازی GBR</span>
+                <span class="font-mono tabular-nums">۵.۰ م</span>
+              </button>
+              <button type="button" onclick="toggleAddon(this, 6500000)" class="addon-btn col-span-2 py-gutter-xs px-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-sm flex items-center justify-between" data-active="0">
+                <span>جراحی سینوس لیفت (باز / بسته)</span>
+                <span class="font-mono tabular-nums">۶,۵۰۰,۰۰۰ ت</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Surgical Fee Summary -->
+          <div class="bg-light-surface-container-low rounded-sm p-gutter-md flex items-center justify-between">
+            <div class="flex flex-col">
+              <span class="font-title text-label-lg text-light-on-surface" data-design-text-token="label-lg">دستمزد کل مرحله جراحی:</span>
+              <span id="surgery-fee-detail" class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">۲ فیکسچر + ۱ کشیدن + پودر استخوان (دومرحله‌ای)</span>
+            </div>
+            <span id="surgery-fee-total" class="font-mono text-mono-md text-light-primary tabular-nums shrink-0" data-design-text-token="mono-md">۴۳,۵۰۰,۰۰۰ ت</span>
+          </div>
+        </div>
+
+        <!-- Stage-by-Stage Real Appointment Booking -->
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">نوبت‌دهی واقعی مراحل ایمپلنت</h2>
+            <span id="protocol-stage-count" class="px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">۴ مرحله</span>
+          </div>
+
+          <div id="implant-stages-list" class="flex flex-col gap-gutter-sm border-r-2 border-light-outline-variant pr-gutter-md"></div>
+
+          <button type="button" onclick="triggerToast(&#39;کل برنامه جراحی، دستمزد و نوبت‌های مراحل در پرونده ثبت شد&#39;)" class="w-full py-gutter-md rounded-full bg-light-primary text-light-on-primary shadow-sm hover:bg-light-primary-container active:scale-95 transition-transform flex items-center justify-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">event_available</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">ثبت نهایی برنامه جراحی و نوبت‌ها</span>
+          </button>
+        </div>
+
+        <!-- Digital Implant Passport & Warranty Card -->
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">verified_user</span>
+              <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">شناسنامه و کارت گارانتی ایمپلنت</h2>
+            </div>
+            <span class="px-gutter-sm py-0.5 rounded-sm bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">مادام‌العمر</span>
+          </div>
+
+          <div class="rounded-lg bg-light-primary text-light-on-primary p-gutter-md flex flex-col gap-gutter-sm shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-title text-title-md text-light-on-primary" data-design-text-token="title-md">سارا محمدی • دندان ┌ 5، ┌ 6</span>
+              <span class="font-mono text-label-sm text-light-on-primary-container tabular-nums">ID: MD-94021</span>
+            </div>
+            <div class="grid grid-cols-2 gap-gutter-xs">
+              <div class="flex flex-col bg-black/15 rounded-md p-gutter-sm">
+                <span class="font-label text-label-sm text-light-on-primary-container">برند و سایز فیکسچر</span>
+                <span class="font-mono text-label-sm text-light-on-primary">Straumann BLX 4.1×10</span>
+              </div>
+              <div class="flex flex-col bg-black/15 rounded-md p-gutter-sm">
+                <span class="font-label text-label-sm text-light-on-primary-container">سریال ساخت (LOT)</span>
+                <span id="warranty-lot-code" class="font-mono text-label-sm text-light-on-primary tabular-nums">ST-94821-CH</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-1 text-label-sm font-body text-light-on-primary-container">
+              <span>جراح: دکتر مینا رضایی</span>
+              <span>تاریخ فعال‌سازی: ۱۴۰۵/۱۰/۰۸</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-xs">
+            <button type="button" onclick="registerWarrantyLot()" class="py-gutter-sm rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-sm">بروزرسانی شماره LOT</button>
+            <button type="button" onclick="triggerToast(&#39;کارت گارانتی دیجیتال ایمپلنت با کد رهگیری به بیمار پیامک شد&#39;)" class="py-gutter-sm rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm">ارسال کارت به بیمار</button>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- SECTION 2: رفت و برگشت لابراتوار -->
+      <section id="sec-lab" hidden class="flex flex-col gap-gutter-md text-right">
+
+        <!-- Lab Dispatch Form -->
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">ثبت ارسال جدید به لابراتوار</h2>
+            <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">کنترل رفت‌وبرگشت</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <label class="flex flex-col gap-gutter-xs text-right">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">نام بیمار و دندان</span>
+              <input id="lab-patient-input" type="text" value="امیرحسین کاظمی (┌ 6)" class="text-right rounded-sm border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0">
+            </label>
+            <label class="flex flex-col gap-gutter-xs text-right">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">لابراتوار همکار</span>
+              <select id="lab-name-select" class="text-right rounded-sm border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0">
+                <option>لابراتوار تخصصی آراد</option>
+                <option>لابراتوار دیجیتال پارس‌دنت</option>
+                <option>لابراتوار سرامیک سپهر</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <label class="flex flex-col gap-gutter-xs text-right">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">نوع پروتز / سفارش</span>
+              <select id="lab-type-select" class="text-right rounded-sm border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0">
+                <option>روکش زیرکونیا روی ایمپلنت</option>
+                <option>اباتمنت سفارشی + PFM</option>
+                <option>لمینت سرامیکی E.max</option>
+                <option>نایت‌گارد شفاف</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-gutter-xs text-right">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">موعد برگشت (شمسی)</span>
+              <input id="lab-return-input" type="text" value="۱۴ دی ۱۴۰۵" class="text-right rounded-sm border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0">
+            </label>
+          </div>
+
+          <button type="button" onclick="addLabOrder()" class="w-full py-gutter-md rounded-full bg-light-primary text-light-on-primary shadow-sm hover:bg-light-primary-container active:scale-95 transition-transform flex items-center justify-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_shipping</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">ثبت ارسال به لابراتوار</span>
+          </button>
+        </div>
+
+        <!-- Active Lab Tracking List -->
+        <div id="lab-orders-list" class="flex flex-col gap-gutter-sm">
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-title text-label-lg text-light-on-surface" data-design-text-token="label-lg">پروین ناصری • لمینت E.max (1┘ └1)</span>
+              <span class="px-gutter-sm py-0.5 rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm">ارسال‌شده</span>
+            </div>
+            <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">لابراتوار آراد • ارسال ۶ دی • برگشت: ۱۰ دی ۱۴۰۵</span>
+            <div class="grid grid-cols-2 gap-gutter-xs pt-1">
+              <button type="button" onclick="markLabStatus(this, &#39;برگشت از لابراتوار&#39;)" class="py-1.5 rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm">ثبت برگشت از لابراتوار</button>
+              <button type="button" onclick="triggerToast(&#39;پیامک آماده بودن کار به بیمار ارسال شد&#39;)" class="py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-sm">اطلاع به بیمار</button>
+            </div>
+          </div>
+
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-title text-label-lg text-light-on-surface" data-design-text-token="label-lg">رضا کریمی • روکش زیرکونیا (┌ 5)</span>
+              <span class="px-gutter-sm py-0.5 rounded-sm bg-success-container text-on-success-container font-label text-label-sm">برگشت از لابراتوار</span>
+            </div>
+            <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">لابراتوار پارس‌دنت • آماده تحویل به بیمار</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: چک ضمانت اقساط و چک‌های پاس‌شدنی (صیادی) -->
+      <section id="sec-checks" hidden class="flex flex-col gap-gutter-md text-right">
+
+        <!-- Checks Summary Bento -->
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">چک‌های ضمانت نزد کلینیک</span>
+            <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">۲ فقره • ۲۸,۰۰۰,۰۰۰ ت</span>
+          </div>
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">چک‌های پاس‌شدنی این ماه</span>
+            <span class="font-mono text-mono-md text-light-secondary tabular-nums" data-design-text-token="mono-md">۲ فقره • ۱۱,۵۰۰,۰۰۰ ت</span>
+          </div>
+        </div>
+
+        <!-- Guarantee Checks Card (چک ضمانت بابت اقساط) -->
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">چک‌های ضمانت اقساط بیماران</h2>
+            <span class="px-gutter-sm py-0.5 rounded-sm bg-light-surface-variant text-light-primary font-label text-label-sm">نزد کلینیک</span>
+          </div>
+
+          <div class="bg-light-surface-container-low rounded-sm p-gutter-md flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-title text-label-lg text-light-on-surface" data-design-text-token="label-lg">امیرحسین کاظمی • صیادی ۴۸۱۲۹۰</span>
+              <span class="font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">۱۸,۰۰۰,۰۰۰ ت</span>
+            </div>
+            <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">بابت ضمانت اقساط ایمپلنت • بانک سامان • بدون تاریخ وصول</span>
+            <div class="flex items-center justify-between pt-1">
+              <span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">باقیمانده اقساط: ۲ قسط</span>
+              <button type="button" onclick="triggerToast(&#39;استرداد چک ضمانت پس از تسویه قسط آخر فعال می‌شود&#39;)" class="px-gutter-sm py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface">بررسی استرداد</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clearing / Post-Dated Checks Card (چک‌های پاس‌شدنی) -->
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">چک‌های پاس‌شدنی (سررسید وصول)</h2>
+            <span class="px-gutter-sm py-0.5 rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm">ثبت صیاد</span>
+          </div>
+
+          <!-- Clearing Check 1 -->
+          <div class="bg-light-surface-container-low rounded-sm p-gutter-md flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-title text-label-lg text-light-on-surface" data-design-text-token="label-lg">سارا محمدی • سررسید ۱۰ دی ۱۴۰۵</span>
+              <span class="font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">۶,۰۰۰,۰۰۰ ت</span>
+            </div>
+            <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">بانک ملت • شناسه صیاد ۹۹۰۱۲۴۸۷۶۱۲۳۴۵۶۱</span>
+            <div class="grid grid-cols-2 gap-gutter-xs pt-1">
+              <button type="button" onclick="markCheckCleared(this)" class="py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">ثبت پاس شدن چک</button>
+              <button type="button" onclick="triggerToast(&#39;پیامک یادآور موجودی چک برای ۱۰ دی ارسال شد&#39;)" class="py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm">یادآور موجودی</button>
+            </div>
+          </div>
+
+          <!-- Clearing Check 2 -->
+          <div class="bg-light-surface-container-low rounded-sm p-gutter-md flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-title text-label-lg text-light-on-surface" data-design-text-token="label-lg">حمیدرضا طاهری • سررسید ۱۵ دی ۱۴۰۵</span>
+              <span class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">۵,۵۰۰,۰۰۰ ت</span>
+            </div>
+            <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">بانک پاسارگاد • تایید شده در سامانه صیاد</span>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- BluBank Floating Glass Bottom Dock -->
+    <nav aria-label="ناوبری پایین" class="fixed bottom-3 inset-x-4 max-w-[358px] mx-auto z-30 rounded-full bg-light-surface-container-lowest/85 backdrop-blur-2xl border border-light-outline-variant/80 shadow-lg p-1.5 flex items-center justify-between gap-1">
+      <a href="../minadental-dashboard/MinaDentalDashboard.html" class="flex-1 py-1.5 rounded-full text-light-on-surface-variant flex flex-col items-center justify-center gap-0.5">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+        <span class="font-label text-label-sm">داشبورد</span>
+      </a>
+      <a href="../quick-booking/QuickBooking.html" class="flex-1 py-1.5 rounded-full text-light-on-surface-variant flex flex-col items-center justify-center gap-0.5">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>
+        <span class="font-label text-label-sm">نوبت</span>
+      </a>
+      <a href="../patient-record/PatientDentalChart.html" class="flex-1 py-1.5 rounded-full text-light-on-surface-variant flex flex-col items-center justify-center gap-0.5">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">dentistry</span>
+        <span class="font-label text-label-sm">پرونده</span>
+      </a>
+      <a href="../billing-installments/BillingInstallments.html" class="flex-1 py-1.5 rounded-full text-light-on-surface-variant flex flex-col items-center justify-center gap-0.5">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">point_of_sale</span>
+        <span class="font-label text-label-sm">صندوق</span>
+      </a>
+      <a href="../financial-analytics/FinancialAnalytics.html" class="flex-1 py-1.5 rounded-full text-light-on-surface-variant flex flex-col items-center justify-center gap-0.5">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">monitoring</span>
+        <span class="font-label text-label-sm">مالی</span>
+      </a>
+    </nav>
+
+    <!-- Toast Feedback -->
+    <div id="ilc-toast" role="status" aria-live="polite" hidden class="fixed bottom-24 inset-x-4 max-w-[358px] mx-auto z-40 bg-light-inverse-surface text-light-inverse-on-surface px-gutter-lg py-gutter-md rounded-md shadow-lg font-body text-body-md text-center"></div>
+
+  </div>
+
+  <script>
+    var hapticCtx = null;
+    function triggerHaptic(type) {
+      try {
+        if (navigator.vibrate) {
+          if (type === 'success') navigator.vibrate([12, 30, 18]);
+          else if (type === 'warning') navigator.vibrate([18, 25, 18]);
+          else if (type === 'medium') navigator.vibrate(14);
+          else navigator.vibrate(8);
+        }
+        var AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!hapticCtx) hapticCtx = new AudioCtx();
+        if (hapticCtx.state === 'suspended') hapticCtx.resume();
+        var osc = hapticCtx.createOscillator();
+        var gain = hapticCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(type === 'success' ? 980 : (type === 'medium' ? 680 : 520), hapticCtx.currentTime);
+        gain.gain.setValueAtTime(0.015, hapticCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, hapticCtx.currentTime + 0.025);
+        osc.connect(gain);
+        gain.connect(hapticCtx.destination);
+        osc.start();
+        osc.stop(hapticCtx.currentTime + 0.025);
+      } catch (e) {}
+    }
+
+    var toothMode = 'implant';
+    var implantTeeth = ['┌ 5', '┌ 6'];
+    var extractTeeth = ['8 ┘'];
+    var protocolMode = 2; // 1, 2, or 3 stages
+    var addonTotal = 4500000;
+    var faDigits = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+
+    function toFaNum(n) {
+      return String(n).replace(/\d/g, function(d) { return faDigits[d]; });
+    }
+    function formatFaMoney(n) {
+      return toFaNum(n.toLocaleString('en-US'));
+    }
+
+    function setToothMode(mode) {
+      triggerHaptic('light');
+      toothMode = mode;
+      var impBtn = document.getElementById('mode-implant-btn');
+      var extBtn = document.getElementById('mode-extract-btn');
+      if (mode === 'implant') {
+        impBtn.className = 'ios-tap py-1.5 px-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm text-center';
+        extBtn.className = 'ios-tap py-1.5 px-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm text-center';
+      } else {
+        extBtn.className = 'ios-tap py-1.5 px-2 rounded-full bg-light-error text-light-on-error font-label text-label-sm text-center';
+        impBtn.className = 'ios-tap py-1.5 px-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm text-center';
+      }
+    }
+
+    function toggleMultiTooth(btn, symbol) {
+      triggerHaptic('light');
+      var cur = btn.getAttribute('data-state');
+      implantTeeth = implantTeeth.filter(function(s) { return s !== symbol; });
+      extractTeeth = extractTeeth.filter(function(s) { return s !== symbol; });
+
+      btn.classList.remove('bg-light-primary', 'text-light-on-primary', 'bg-light-error-container', 'text-light-on-error-container', 'bg-light-surface-container-low', 'text-light-on-surface');
+      if (cur === toothMode) {
+        btn.setAttribute('data-state', 'none');
+        btn.classList.add('bg-light-surface-container-low', 'text-light-on-surface');
+      } else if (toothMode === 'implant') {
+        btn.setAttribute('data-state', 'implant');
+        btn.classList.add('bg-light-primary', 'text-light-on-primary');
+        implantTeeth.push(symbol);
+      } else {
+        btn.setAttribute('data-state', 'extract');
+        btn.classList.add('bg-light-error-container', 'text-light-on-error-container');
+        extractTeeth.push(symbol);
+      }
+      updateTeethSummary();
+      recalcSurgeryFee();
+    }
+
+    function updateTeethSummary() {
+      document.getElementById('palmer-count-badge').textContent = toFaNum(implantTeeth.length) + ' کاشت • ' + toFaNum(extractTeeth.length) + ' کشیدن';
+      var impText = implantTeeth.length ? implantTeeth.join('، ') : '—';
+      var extText = extractTeeth.length ? extractTeeth.join('، ') : '—';
+      document.getElementById('selected-teeth-summary').textContent = 'کاشت ایمپلنت: ' + impText + ' • کشیدن دندان: ' + extText;
+    }
+
+    function setProtocol(btn, mode) {
+      triggerHaptic('light');
+      protocolMode = mode;
+      document.querySelectorAll('.proto-btn').forEach(function(b) {
+        b.classList.remove('bg-light-primary', 'text-light-on-primary', 'shadow-sm');
+        b.classList.add('bg-light-surface-container-low', 'border', 'border-light-outline-variant', 'text-light-on-surface');
+      });
+      btn.classList.add('bg-light-primary', 'text-light-on-primary', 'shadow-sm');
+      btn.classList.remove('bg-light-surface-container-low', 'border', 'border-light-outline-variant', 'text-light-on-surface');
+      renderImplantStages();
+      recalcSurgeryFee();
+    }
+
+    function toggleAddon(btn, price) {
+      triggerHaptic('light');
+      var active = btn.getAttribute('data-active') === '1';
+      if (active) {
+        btn.setAttribute('data-active', '0');
+        btn.classList.remove('bg-light-primary', 'text-light-on-primary');
+        btn.classList.add('bg-light-surface-container-low', 'border', 'border-light-outline-variant', 'text-light-on-surface');
+        addonTotal = Math.max(0, addonTotal - price);
+      } else {
+        btn.setAttribute('data-active', '1');
+        btn.classList.add('bg-light-primary', 'text-light-on-primary');
+        btn.classList.remove('bg-light-surface-container-low', 'border', 'border-light-outline-variant', 'text-light-on-surface');
+        addonTotal += price;
+      }
+      recalcSurgeryFee();
+    }
+
+    function recalcSurgeryFee() {
+      var fixtureFee = implantTeeth.length * 18500000;
+      var extractFee = extractTeeth.length * 2000000;
+      var stageSurplus = protocolMode === 3 ? 3500000 : (protocolMode === 2 ? 0 : 0);
+      var total = fixtureFee + extractFee + addonTotal + stageSurplus;
+      var protoLabel = protocolMode === 3 ? 'سه‌مرحله‌ای' : (protocolMode === 2 ? 'دومرحله‌ای' : 'تک‌مرحله‌ای');
+
+      document.getElementById('surgery-fee-total').textContent = formatFaMoney(total) + ' ت';
+      document.getElementById('surgery-fee-detail').textContent =
+        toFaNum(implantTeeth.length) + ' فیکسچر + ' + toFaNum(extractTeeth.length) + ' کشیدن + مواد جانبی (' + protoLabel + ')';
+    }
+
+    function renderImplantStages() {
+      var stages = [];
+      if (protocolMode === 1) {
+        stages = [
+          { title: '۱. کشیدن، کاشت فوری و بستن هیلینگ', date: 'سه‌شنبه ۸ دی ۱۴۰۵ • ۱۰:۳۰', status: 'امروز' },
+          { title: '۲. قالب‌گیری دیجیتال و اسکن', date: 'شنبه ۱۸ بهمن ۱۴۰۵ • ۱۱:۰۰', status: 'رزرو' },
+          { title: '۳. تحویل کار و روکش نهایی', date: 'سه‌شنبه ۲۸ بهمن ۱۴۰۵ • ۱۶:۰۰', status: 'رزرو' }
+        ];
+      } else if (protocolMode === 2) {
+        stages = [
+          { title: '۱. جراحی کاشت فیکسچر + پیوند استخوان', date: 'سه‌شنبه ۸ دی ۱۴۰۵ • ۱۰:۳۰', status: 'امروز' },
+          { title: '۲. بستن هیلینگ اباتمنت', date: 'سه‌شنبه ۸ اسفند ۱۴۰۵ • ۱۱:۳۰', status: 'رزرو' },
+          { title: '۳. قالب‌گیری و ارسال به لابراتوار', date: 'سه‌شنبه ۱۹ اسفند ۱۴۰۵ • ۱۵:۰۰', status: 'رزرو' },
+          { title: '۴. تحویل روکش نهایی و چک اکلوژن', date: 'چهارشنبه ۲۷ اسفند ۱۴۰۵ • ۱۶:۳۰', status: 'رزرو' }
+        ];
+      } else {
+        stages = [
+          { title: '۱. کشیدن دندان، GBR و سینوس لیفت', date: 'سه‌شنبه ۸ دی ۱۴۰۵ • ۱۰:۳۰', status: 'امروز' },
+          { title: '۲. جراحی کاشت فیکسچر (پس از ترمیم استخوان)', date: 'شنبه ۸ فروردین ۱۴۰۶ • ۱۱:۰۰', status: 'رزرو' },
+          { title: '۳. بستن هیلینگ اباتمنت', date: 'سه‌شنبه ۸ خرداد ۱۴۰۶ • ۱۲:۰۰', status: 'رزرو' },
+          { title: '۴. قالب‌گیری دیجیتال', date: 'چهارشنبه ۲۳ خرداد ۱۴۰۶ • ۱۵:۳۰', status: 'رزرو' },
+          { title: '۵. تحویل کار نهایی', date: 'شنبه ۲ تیر ۱۴۰۶ • ۱۷:۰۰', status: 'رزرو' }
+        ];
+      }
+
+      document.getElementById('protocol-stage-count').textContent = toFaNum(stages.length) + ' مرحله';
+      var list = document.getElementById('implant-stages-list');
+      list.innerHTML = '';
+      stages.forEach(function(st) {
+        var row = document.createElement('div');
+        row.className = 'bg-light-surface-container-low rounded-sm p-gutter-sm flex items-center justify-between gap-gutter-sm';
+        row.innerHTML =
+          '<div class="flex flex-col text-right">' +
+          '<span class="font-title text-label-lg text-light-on-surface" data-design-text-token="label-lg">' + st.title + '</span>' +
+          '<span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">' + st.date + '</span>' +
+          '</div>' +
+          '<button type="button" onclick="bookStageAppt(this, \'' + st.title + '\', \'' + st.date + '\')" class="ios-tap shrink-0 px-gutter-sm py-1 rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm">ثبت نوبت</button>';
+        list.appendChild(row);
+      });
+    }
+
+    function bookStageAppt(btn, stageTitle, dateStr) {
+      triggerHaptic('success');
+      btn.textContent = 'نوبت ثبت شد ✓';
+      btn.classList.remove('bg-light-surface-variant', 'text-light-primary');
+      btn.classList.add('bg-success-container', 'text-on-success-container');
+      triggerToast('نوبت «' + stageTitle + '» برای ' + dateStr + ' ثبت و پیامک شد');
+    }
+
+    function switchSection(key) {
+      triggerHaptic('light');
+      var keys = ['implant', 'lab', 'checks'];
+      keys.forEach(function(k) {
+        var sec = document.getElementById('sec-' + k);
+        var btn = document.getElementById('tab-btn-' + k);
+        if (sec) sec.hidden = (k !== key);
+        if (btn) {
+          if (k === key) {
+            btn.classList.remove('text-light-on-surface-variant');
+            btn.classList.add('bg-light-primary', 'text-light-on-primary', 'shadow-sm');
+          } else {
+            btn.classList.remove('bg-light-primary', 'text-light-on-primary', 'shadow-sm');
+            btn.classList.add('text-light-on-surface-variant');
+          }
+        }
+      });
+    }
+
+    function triggerToast(msg) {
+      var toast = document.getElementById('ilc-toast');
+      toast.textContent = msg;
+      toast.hidden = false;
+      setTimeout(function () { toast.hidden = true; }, 3000);
+    }
+
+    function addLabOrder() {
+      triggerHaptic('success');
+      var pat = document.getElementById('lab-patient-input').value || 'بیمار جدید';
+      var lab = document.getElementById('lab-name-select').value;
+      var typ = document.getElementById('lab-type-select').value;
+      var ret = document.getElementById('lab-return-input').value || '۱۴ دی ۱۴۰۵';
+      var list = document.getElementById('lab-orders-list');
+
+      var card = document.createElement('div');
+      card.className = 'ios-panel-enter bg-warning-container/25 border border-light-secondary/25 rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-sm';
+      card.innerHTML =
+        '<div class="flex items-center justify-between">' +
+        '<span class="font-title text-label-lg text-light-on-surface" data-design-text-token="label-lg">' + pat + ' • ' + typ + '</span>' +
+        '<span class="px-gutter-sm py-0.5 rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm">ارسال‌شده</span>' +
+        '</div>' +
+        '<span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">' + lab + ' • ارسال ۸ دی • برگشت: ' + ret + '</span>';
+      list.prepend(card);
+      triggerToast('سفارش لابراتوار ثبت و پیگیری برگشت فعال شد');
+    }
+
+    function markLabStatus(btn, statusText) {
+      triggerHaptic('success');
+      btn.textContent = statusText + ' ✓';
+      btn.classList.remove('bg-light-surface-variant', 'text-light-primary');
+      btn.classList.add('bg-success-container', 'text-on-success-container');
+      triggerToast('وضعیت لابراتوار به «' + statusText + '» تغییر یافت');
+    }
+
+    function markCheckCleared(btn) {
+      triggerHaptic('success');
+      btn.textContent = 'پاس شد ✓';
+      btn.classList.remove('bg-light-primary', 'text-light-on-primary', 'bg-light-error', 'text-light-on-error');
+      btn.classList.add('bg-success-container', 'text-on-success-container');
+      triggerToast('چک در صندوق کلینیک به عنوان پاس‌شده ثبت شد');
+    }
+
+    function registerWarrantyLot() {
+      triggerHaptic('medium');
+      var code = Math.floor(10000 + Math.random() * 89999);
+      var lot = 'ST-' + code + '-CH';
+      var el = document.getElementById('warranty-lot-code');
+      if (el) el.textContent = lot;
+      triggerToast('شماره سریال ساخت ' + lot + ' در شناسنامه ایمپلنت ثبت شد');
+    }
+
+    renderImplantStages();
+    recalcSurgeryFee();
+  </script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', function () {
+        try { navigator.serviceWorker.register('../sw.js'); } catch (e) {}
+      });
+    }
+  </script>
+
+
+</body></html>
