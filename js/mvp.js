@@ -8,8 +8,13 @@ const patientsList = document.querySelector("#patients-list");
 const appointmentsList = document.querySelector("#appointments-list");
 const patientSelect = document.querySelector("#patient-id");
 const appointmentSubmit = document.querySelector("#save-appointment");
+const patientForm = document.querySelector("#patient-form");
+const patientSearch = document.querySelector("#patient-search");
+const patientSubmit = patientForm.querySelector('button[type="submit"]');
+const cancelPatientEdit = document.querySelector("#cancel-patient-edit");
 let clinicId = null;
 let patients = [];
+let editingPatientId = null;
 
 function showMessage(text, kind = "info") {
   message.dataset.kind = kind;
@@ -29,6 +34,17 @@ function renderPatients(rows) {
   if (rows.length === 0) patientsList.append(makeElement("li", "هنوز بیماری ثبت نشده است.", "empty"));
   for (const patient of rows) {
     const name = `${patient.first_name} ${patient.last_name}`;
+    patientSelect.add(new Option(`${name} · ${patient.phone}`, patient.id));
+  }
+  const search = patientSearch.value.trim().toLocaleLowerCase();
+  const visiblePatients = rows.filter(patient =>
+    `${patient.first_name} ${patient.last_name} ${patient.phone}`.toLocaleLowerCase().includes(search),
+  );
+  if (rows.length > 0 && visiblePatients.length === 0) {
+    patientsList.append(makeElement("li", "بیماری با این عبارت پیدا نشد.", "empty"));
+  }
+  for (const patient of visiblePatients) {
+    const name = `${patient.first_name} ${patient.last_name}`;
     const row = document.createElement("li");
     const details = document.createElement("div");
     details.append(
@@ -36,11 +52,33 @@ function renderPatients(rows) {
       makeElement("div", patient.phone, "meta"),
       ...(patient.allergies ? [makeElement("div", `حساسیت: ${patient.allergies}`, "meta")] : []),
     );
-    row.append(details);
+    const edit = makeElement("button", "ویرایش");
+    edit.type = "button";
+    edit.className = "secondary";
+    edit.addEventListener("click", () => beginPatientEdit(patient));
+    row.append(details, edit);
     patientsList.append(row);
-    patientSelect.add(new Option(`${name} · ${patient.phone}`, patient.id));
   }
   appointmentSubmit.disabled = rows.length === 0;
+}
+
+function beginPatientEdit(patient) {
+  editingPatientId = patient.id;
+  patientForm.elements.firstName.value = patient.first_name;
+  patientForm.elements.lastName.value = patient.last_name;
+  patientForm.elements.phone.value = patient.phone;
+  patientForm.elements.birthDate.value = patient.birth_date || "";
+  patientForm.elements.allergies.value = patient.allergies || "";
+  patientSubmit.textContent = "ذخیرهٔ تغییرات";
+  cancelPatientEdit.hidden = false;
+  patientForm.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function finishPatientEdit() {
+  editingPatientId = null;
+  patientForm.reset();
+  patientSubmit.textContent = "ذخیرهٔ بیمار";
+  cancelPatientEdit.hidden = true;
 }
 
 function renderAppointments(rows) {
@@ -61,28 +99,49 @@ function renderAppointments(rows) {
     details.append(
       makeElement("strong", patientNames.get(appointment.patient_id) || "بیمار"),
       makeElement("div", `${time} · ${appointment.provider_name}`, "meta"),
-      makeElement("div", appointment.status, "meta"),
+      makeElement("div", ({
+        scheduled: "در انتظار تأیید",
+        confirmed: "تأیید شده",
+        completed: "انجام شده",
+      })[appointment.status] || appointment.status, "meta"),
     );
-    const cancel = makeElement("button", "لغو");
-    cancel.type = "button";
-    cancel.className = "secondary";
-    cancel.setAttribute("aria-label", `لغو نوبت ${time}`);
-    cancel.addEventListener("click", async () => {
-      cancel.disabled = true;
-      try {
-        await api.cancelAppointment(clinicId, appointment.id);
-        showMessage("نوبت لغو شد.", "success");
-        await loadData();
-      } catch (error) {
-        showMessage(error.message, "error");
-        cancel.disabled = false;
-      }
-    });
-    row.append(details, cancel);
+    const actions = document.createElement("div");
+    actions.className = "actions";
+    if (appointment.status === "scheduled") {
+      actions.append(makeAppointmentAction(appointment, time, "تأیید", "confirmed"));
+    } else if (appointment.status === "confirmed") {
+      actions.append(makeAppointmentAction(appointment, time, "اتمام", "completed"));
+    }
+    if (["scheduled", "confirmed"].includes(appointment.status)) {
+      actions.append(makeAppointmentAction(appointment, time, "لغو", "cancelled"));
+    }
+    row.append(details, actions);
     appointmentsList.append(row);
   }
 }
 
+function makeAppointmentAction(appointment, time, label, status) {
+  const button = makeElement("button", label);
+  button.type = "button";
+  button.className = "secondary";
+  button.setAttribute("aria-label", `${label} نوبت ${time}`);
+  button.addEventListener("click", async () => {
+    button.disabled = true;
+    try {
+      if (status === "cancelled") {
+        await api.cancelAppointment(clinicId, appointment.id);
+      } else {
+        await api.updateAppointmentStatus(clinicId, appointment.id, status);
+      }
+      showMessage("وضعیت نوبت به‌روزرسانی شد.", "success");
+      await loadData();
+    } catch (error) {
+      showMessage(error.message, "error");
+      button.disabled = false;
+    }
+  });
+  return button;
+}
 async function loadData() {
   const [patientRows, appointmentRows] = await Promise.all([
     api.listPatients(clinicId),
@@ -110,29 +169,38 @@ async function start() {
   showMessage("اطلاعات از پایگاه‌دادهٔ کلینیک دریافت شد.", "success");
 }
 
-document.querySelector("#patient-form").addEventListener("submit", async event => {
+patientForm.addEventListener("submit", async event => {
   event.preventDefault();
   const form = event.currentTarget;
-  const submit = form.querySelector('button[type="submit"]');
-  submit.disabled = true;
+  const wasEditing = Boolean(editingPatientId);
+  patientSubmit.disabled = true;
   try {
     const data = new FormData(form);
-    await api.createPatient(clinicId, {
+    const patient = {
       firstName: data.get("firstName"),
       lastName: data.get("lastName"),
       phone: data.get("phone"),
       birthDate: data.get("birthDate") || null,
       allergies: data.get("allergies"),
-    });
-    form.reset();
+    };
+    if (wasEditing) {
+      await api.updatePatient(clinicId, editingPatientId, patient);
+      finishPatientEdit();
+    } else {
+      await api.createPatient(clinicId, patient);
+      form.reset();
+    }
     await loadData();
-    showMessage("بیمار با موفقیت ذخیره شد.", "success");
+    showMessage(wasEditing ? "اطلاعات بیمار به‌روزرسانی شد." : "بیمار با موفقیت ذخیره شد.", "success");
   } catch (error) {
     showMessage(error.message, "error");
   } finally {
-    submit.disabled = false;
+    patientSubmit.disabled = false;
   }
 });
+
+cancelPatientEdit.addEventListener("click", finishPatientEdit);
+patientSearch.addEventListener("input", () => renderPatients(patients));
 
 document.querySelector("#appointment-form").addEventListener("submit", async event => {
   event.preventDefault();

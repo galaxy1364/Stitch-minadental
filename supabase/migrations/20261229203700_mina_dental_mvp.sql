@@ -76,6 +76,21 @@ create trigger appointments_set_updated_at
 before update on public.appointments
 for each row execute function public.set_updated_at();
 
+create or replace function public.set_appointment_creator()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+  new.created_by = (select auth.uid());
+  return new;
+end;
+$$;
+
+create trigger appointments_set_creator
+before insert on public.appointments
+for each row execute function public.set_appointment_creator();
+
 create or replace function public.is_clinic_member(target_clinic_id uuid)
 returns boolean
 language sql

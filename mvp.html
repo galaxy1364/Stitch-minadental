@@ -32,6 +32,8 @@
     li { padding: 12px 0; border-top: 1px solid #e4eaf1; display: flex; justify-content: space-between; align-items: start; gap: 12px; }
     li:first-child { border-top: 0; }
     .meta { color: #475569; font-size: 13px; line-height: 1.7; }
+    .actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .actions button { padding: 7px 10px; font-size: 13px; }
     .empty { color: #64748b; padding: 12px 0; }
     a { color: #005ce6; }
     @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } header { align-items: start; } }
@@ -62,8 +64,11 @@
           <label for="allergies">حساسیت دارویی (اختیاری)</label>
           <input id="allergies" name="allergies" maxlength="500">
           <button type="submit">ذخیرهٔ بیمار</button>
+          <button id="cancel-patient-edit" class="secondary" type="button" hidden>لغو ویرایش</button>
         </form>
         <h2 style="margin-top:24px">فهرست بیماران</h2>
+        <label for="patient-search">جستجو بر اساس نام یا شمارهٔ تماس</label>
+        <input id="patient-search" type="search" autocomplete="off">
         <ul id="patients-list" aria-live="polite"></ul>
       </section>
       <section aria-labelledby="appointments-title">

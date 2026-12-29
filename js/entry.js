@@ -1,5 +1,6 @@
 import { supabaseConfig } from "./config.js";
+import { MinaDentalApi } from "./supabase-api.js";
 
-if (supabaseConfig.url && supabaseConfig.anonKey) {
+if (new MinaDentalApi(supabaseConfig).isConfigured) {
   window.location.replace("./login.html");
 }

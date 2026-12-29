@@ -1,6 +1,21 @@
 const SESSION_KEY = "minadental.session.v1";
 const REFRESH_SKEW_MS = 60_000;
 
+function requireReturnedRow(rows, entity) {
+  if (!Array.isArray(rows) || rows.length === 0) {
+    throw new SupabaseApiError(`رکورد ${entity} پیدا نشد یا قابل‌دسترسی نیست.`, 404);
+  }
+  return rows[0];
+}
+
+function getDefaultStorage() {
+  try {
+    return globalThis.sessionStorage || null;
+  } catch {
+    return null;
+  }
+}
+
 export class SupabaseApiError extends Error {
   constructor(message, status, payload = null) {
     super(message);
@@ -18,7 +33,7 @@ export class SupabaseConfigurationError extends Error {
 }
 
 export class MinaDentalApi {
-  constructor({ url, anonKey, fetchImpl = globalThis.fetch, storage = globalThis.sessionStorage }) {
+  constructor({ url, anonKey, fetchImpl = globalThis.fetch, storage = getDefaultStorage() }) {
     this.url = String(url || "").replace(/\/+$/, "");
     this.anonKey = String(anonKey || "").trim();
     this.fetchImpl = fetchImpl;
@@ -202,8 +217,18 @@ export class MinaDentalApi {
   }
 
   async createPatient(clinicId, input) {
+    const patient = this.validatePatientInput(input);
+    patient.clinic_id = clinicId;
+    const rows = await this.authorizedRequest("rest/v1/patients", {
+      method: "POST",
+      body: patient,
+      prefer: "return=representation",
+    });
+    return requireReturnedRow(rows, "بیمار");
+  }
+
+  validatePatientInput(input) {
     const patient = {
-      clinic_id: clinicId,
       first_name: String(input.firstName || "").trim(),
       last_name: String(input.lastName || "").trim(),
       phone: String(input.phone || "").trim(),
@@ -213,12 +238,20 @@ export class MinaDentalApi {
     if (!patient.first_name || !patient.last_name || !patient.phone) {
       throw new SupabaseApiError("نام، نام خانوادگی و شمارهٔ تماس الزامی است.", 400);
     }
-    const rows = await this.authorizedRequest("rest/v1/patients", {
-      method: "POST",
-      body: patient,
+    return patient;
+  }
+
+  async updatePatient(clinicId, patientId, input) {
+    const query = new URLSearchParams({
+      id: `eq.${patientId}`,
+      clinic_id: `eq.${clinicId}`,
+    });
+    const rows = await this.authorizedRequest(`rest/v1/patients?${query}`, {
+      method: "PATCH",
+      body: this.validatePatientInput(input),
       prefer: "return=representation",
     });
-    return rows?.[0];
+    return requireReturnedRow(rows, "بیمار");
   }
 
   async listAppointments(clinicId) {
@@ -252,18 +285,26 @@ export class MinaDentalApi {
       },
       prefer: "return=representation",
     });
-    return rows?.[0];
+    return requireReturnedRow(rows, "نوبت");
   }
 
   async cancelAppointment(clinicId, appointmentId) {
+    return this.updateAppointmentStatus(clinicId, appointmentId, "cancelled");
+  }
+
+  async updateAppointmentStatus(clinicId, appointmentId, status) {
+    if (!["confirmed", "cancelled", "completed"].includes(status)) {
+      throw new SupabaseApiError("وضعیت نوبت معتبر نیست.", 400);
+    }
     const query = new URLSearchParams({
       id: `eq.${appointmentId}`,
       clinic_id: `eq.${clinicId}`,
     });
-    return this.authorizedRequest(`rest/v1/appointments?${query}`, {
+    const rows = await this.authorizedRequest(`rest/v1/appointments?${query}`, {
       method: "PATCH",
-      body: { status: "cancelled" },
+      body: { status },
       prefer: "return=representation",
     });
+    return requireReturnedRow(rows, "نوبت");
   }
 }
